@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<!-- Website-Version: Diese Datei als index.html auf einen statischen Webhost hochladen. Es wird kein Backend benötigt. --><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#162c42"><title>Kolpcraft – Realistic Graphics Edition</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#f8fbff;background:#91c8db}#sky{position:absolute;inset:0;background:radial-gradient(circle at 73% 19%,#fffbe6 0%,#fae3aa 4%,#e3ceaf7d 10%,transparent 32%),linear-gradient(180deg,#466e9a 0%,#9ebed2 47%,#d1e4dc 76%,#e4e6d1 100%);pointer-events:none}#sky::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 74% 21%,#fff5cf52 0%,transparent 34%),linear-gradient(to top,#ffffff24,transparent 58%);pointer-events:none}#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}#hud{position:absolute;inset:0;pointer-events:none}.top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pane{background:#102e41df;backdrop-filter:blur(10px);border:1px solid #ffffff3b;border-radius:16px;padding:9px 13px;box-shadow:0 6px 25px #0e2b3952}.logo{font-weight:950;letter-spacing:.5px;font-size:15px}.small{font-size:11px;color:#c3e3ed;font-weight:650}.stats{text-align:right;font-size:13px;font-weight:800}.topBtn{pointer-events:auto;background:#ffffff1a;border:1px solid #ffffff50;color:white;font:800 12px system-ui;border-radius:10px;padding:6px 9px;margin-top:5px;cursor:pointer}.topBtn:hover{background:#ffffff35}#hint{position:absolute;left:50%;top:81px;transform:translateX(-50%);padding:7px 12px;background:#102e418d;border:1px solid #ffffff35;border-radius:18px;font-size:12px;text-align:center;max-width:min(95vw,690px)}#notice{position:absolute;top:24%;left:50%;transform:translateX(-50%);background:#173449e8;border:1px solid #ffffff65;padding:10px 15px;border-radius:13px;font-weight:850;font-size:14px;opacity:0;transition:opacity .2s;white-space:nowrap}#crosshair{position:absolute;left:50%;top:50%;width:17px;height:17px;transform:translate(-50%,-50%);opacity:.85}#crosshair:before,#crosshair:after{content:'';position:absolute;left:7px;top:1px;background:#ffffffb8;border-radius:2px;box-shadow:0 0 2px #092838}#crosshair:before{width:3px;height:15px}#crosshair:after{width:15px;height:3px;left:1px;top:7px}#bar{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:9px;border-radius:17px;background:#102e41d9;border:1px solid #ffffff48;box-shadow:0 10px 25px #173a4a59;pointer-events:auto;max-width:95vw;overflow:auto;scrollbar-width:none}.slot{min-width:61px;height:69px;border:2px solid #ffffff24;border-radius:12px;background:#ffffff11;color:#e9fbff;font-size:11px;font-weight:800;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;cursor:pointer}.slot.active{border-color:#ffce72;background:#eeb65b3b;box-shadow:inset 0 0 0 1px #fff3cc}.swatch{width:30px;height:29px;display:grid;place-items:center;border:2px solid #ffffff50;border-radius:6px;box-shadow:inset -6px -6px #00000019;font-size:18px}.number{font-size:9px;opacity:.67}.controls{position:absolute;bottom:max(113px,env(safe-area-inset-bottom) + 99px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.stick{width:120px;height:120px;background:#133c5480;border:2px solid #fff9;border-radius:50%;pointer-events:auto;position:relative;touch-action:none;box-shadow:0 5px 25px #1a344b45}.knob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#c9f1ef;border:3px solid white;box-shadow:0 3px 14px #0004}.actions{display:flex;gap:7px;align-items:end;pointer-events:auto;flex-wrap:wrap;justify-content:end;max-width:260px}.round{width:68px;height:68px;border:2px solid #ffffffb0;border-radius:50%;font-weight:900;color:white;text-shadow:0 1px 3px #0005;background:linear-gradient(150deg,#efb455,#d9784e);box-shadow:0 6px 0 #673d33,0 10px 18px #0003;cursor:pointer;touch-action:none;font-size:11px}.round.blue{background:linear-gradient(150deg,#64c4d2,#427fa7);box-shadow:0 6px 0 #25516b,0 10px 18px #0003}.round.green{background:linear-gradient(150deg,#78cd98,#438c74);box-shadow:0 6px 0 #296348,0 10px 18px #0003}.round.on{outline:3px solid #fff3b1}.round:active{transform:translateY(4px)}#intro{position:fixed;inset:0;display:grid;place-items:center;background:#0823349c;z-index:5;padding:20px}#intro.hide{display:none}.welcome{width:min(450px,94vw);padding:25px;border:1px solid #ffffff64;border-radius:24px;text-align:center;background:linear-gradient(145deg,#193f51,#18324a);box-shadow:0 28px 75px #071a2c9c}.welcome h1{font-size:29px;line-height:1.04;margin:6px 0 10px}.welcome p{font-size:14px;line-height:1.5;color:#d9ecf1}.start{border:0;border-radius:13px;padding:13px 30px;background:#ffca6c;color:#292e34;font:950 17px system-ui;cursor:pointer}#error{position:fixed;inset:0;display:none;background:#142b3c;color:white;align-items:center;justify-content:center;padding:30px;text-align:center;z-index:12}@media(max-width:600px){.logo{font-size:13px}.pane{padding:7px 9px}#hint{top:73px;font-size:10px}.slot{min-width:52px;height:60px;font-size:10px}.swatch{width:27px;height:25px}.controls{bottom:max(104px,env(safe-area-inset-bottom) + 94px)}.stick{width:106px;height:106px}.round{width:61px;height:61px;font-size:10px}.actions{max-width:205px}#bar{gap:4px;padding:6px}}@media(max-height:500px){#hint{display:none}.controls{bottom:86px}.stick{width:77px;height:77px}.knob{width:36px;height:36px}.round{width:49px;height:49px;font-size:9px}.slot{height:45px}.swatch{width:19px;height:19px}.top .small{display:none}}
+#adminEntry{pointer-events:auto;display:flex;gap:4px;justify-content:flex-end;margin-top:7px}#adminCode{width:102px;min-width:0;background:#f4faff;color:#183349;border:1px solid #abd4e0;border-radius:8px;padding:7px;font:700 12px system-ui;touch-action:manipulation}#adminOpen{margin:0}#adminPanel{position:fixed;z-index:11;right:12px;top:125px;width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 145px);overflow:auto;background:#102e41f5;border:1px solid #97cbdc;border-radius:18px;padding:14px;box-shadow:0 12px 40px #00141d99;pointer-events:auto;display:none}#adminPanel.visible{display:block}#adminPanel h2{margin:0 0 3px;font-size:19px}#adminPanel p{color:#c3e3ed;font-size:12px;line-height:1.35;margin:0 0 12px}#adminGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.adminAction{padding:10px 6px;background:#1a5268;color:white;border:1px solid #74acb9;border-radius:10px;font:750 12px system-ui;cursor:pointer;touch-action:manipulation}.adminAction.active{background:#c8762f;border-color:#ffc78a}#adminClose{float:right;border:0;border-radius:9px;padding:5px 10px;color:white;background:#9e4b47;cursor:pointer}body.night #sky{filter:brightness(.38) hue-rotate(25deg) saturate(1.45)}body.night #game{filter:brightness(.62) saturate(.95)}body.disco #sky{animation:hueSpin 4s linear infinite}body.disco #game{animation:hueSpin 6s linear infinite}@keyframes hueSpin{to{filter:hue-rotate(360deg)}}@media(max-width:600px){#adminPanel{top:105px;max-height:calc(100vh - 110px)}#adminCode{width:86px;padding:5px}}#sky::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.34;background:radial-gradient(ellipse 180px 25px at 12% 23%,#fff 0%,transparent 95%),radial-gradient(ellipse 250px 34px at 52% 12%,#fff 0%,transparent 95%),radial-gradient(ellipse 185px 25px at 88% 31%,#fff 0%,transparent 95%);filter:blur(11px)}
+#adventureHud{position:fixed;left:12px;top:104px;z-index:3;max-width:min(310px,44vw);background:#102e41e8;border:1px solid #ffffff73;border-radius:13px;padding:10px 12px;color:#fff;font-size:12px;font-weight:750;pointer-events:none;box-shadow:0 6px 20px #0004}#questTitle{font-weight:950;font-size:14px;color:#ffe4a0;margin-bottom:5px}#hpTrack{height:9px;border-radius:15px;overflow:hidden;background:#5b2838;margin:5px 0}#hpFill{height:100%;width:100%;background:linear-gradient(90deg,#ff514b,#ffbf71);transition:width .25s}#npcSpeech{position:fixed;bottom:218px;left:50%;transform:translateX(-50%);background:#17344bed;color:white;border:2px solid #b9f4ff;border-radius:17px;padding:12px 16px;z-index:8;max-width:min(450px,90vw);font-size:14px;line-height:1.45;display:none;pointer-events:auto;box-shadow:0 12px 30px #0007}#npcSpeech button{display:inline-block;margin:8px 7px 0 0;background:#ffca6c;border:0;border-radius:9px;padding:8px 12px;font-weight:900;color:#183044;cursor:pointer}#adventureControls{position:fixed;right:14px;bottom:310px;display:flex;flex-direction:column;gap:8px;z-index:4;pointer-events:auto}#adventureControls button{width:63px;height:53px;border-radius:14px;color:white;border:2px solid #fffa;font-weight:900;font-size:11px;background:#a94954e0;cursor:pointer;touch-action:manipulation}#adventureControls #talkBtn{background:#318e8be8}#adventureControls #diveBtn{background:#277fb6e8}@media(max-width:600px){#adventureHud{top:105px;max-width:49vw;font-size:10px;padding:7px}#questTitle{font-size:11px}#adventureControls{right:7px;bottom:240px}#adventureControls button{width:54px;height:43px;font-size:10px}#npcSpeech{bottom:193px}}#soundBtn{pointer-events:auto;background:#18475de8;border:1px solid #ffffff70;color:#fff;border-radius:10px;padding:7px 10px;font:800 12px system-ui;cursor:pointer;margin-top:5px}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}body.reduced-motion #fx{display:none}
+
+/* KOLPCRAFT custom start screen – CSS-only artwork, no external assets */
+#intro{overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vh,28px);background:linear-gradient(180deg,rgba(8,18,29,.48),rgba(8,17,28,.76));backdrop-filter:blur(4px)}
+#intro .welcome{position:relative;isolation:isolate;width:min(560px,96vw);max-height:calc(100dvh - 24px);overflow-y:auto;padding:0 24px 22px;background:linear-gradient(180deg,#22394d 0%,#152c36 55%,#0c202a 100%);border:1px solid #e8f4e36b;border-radius:22px;box-shadow:0 30px 85px #000b,0 0 0 6px #ffffff10;text-align:center}
+#intro .kc-art{position:relative;height:clamp(120px,24vh,198px);margin:0 -24px 12px;overflow:hidden;background:linear-gradient(180deg,#71b9d1 0%,#b4d7c7 56%,#9faf7b 100%)}
+#intro .kc-sun{position:absolute;width:67px;height:67px;right:15%;top:16%;border-radius:50%;background:#ffe5a0;box-shadow:0 0 60px 24px #fff3bb88}
+#intro .kc-hill{position:absolute;width:125%;height:90px;bottom:-45px;left:-10%;background:#5d8a6e;transform:rotate(-8deg);border-radius:40%}
+#intro .kc-hill.two{background:#36765b;left:25%;bottom:-60px;transform:rotate(9deg)}
+#intro .kc-block{position:absolute;width:64px;height:58px;background:#a77b51;transform:skewY(-13deg);box-shadow:inset -16px 0 #755838,0 8px 0 #4a6047;bottom:15px}
+#intro .block-one{left:10%;bottom:20px}#intro .block-two{left:21%;bottom:66px;background:#86938b;box-shadow:inset -16px 0 #627571,0 8px 0 #5c664f}#intro .block-three{right:12%;bottom:35px;background:#c59360}
+#intro .kc-character{position:absolute;left:50%;bottom:18px;width:78px;height:132px;transform:translateX(-50%);filter:drop-shadow(0 11px 6px #0f332d77);animation:kcFloat 2.8s ease-in-out infinite}
+#intro .kc-character span{display:block;position:absolute;border:2px solid #1e273552;box-shadow:inset -9px -5px #00000024}
+#intro .kc-head{top:0;left:16px;width:46px;height:43px;background:#f5f6ef;border-radius:6px}
+#intro .kc-body{top:45px;left:11px;width:56px;height:52px;background:#f08b25;border-radius:3px}
+#intro .kc-arm{top:48px;width:17px;height:48px;background:#ed922c;border-radius:3px}
+#intro .arm-left{left:-8px}#intro .arm-right{right:-8px}
+#intro .kc-leg{top:97px;width:24px;height:36px;background:#222933;border-radius:3px}
+#intro .leg-left{left:13px}#intro .leg-right{right:13px}
+#intro .kc-label{font-size:10px;font-weight:900;letter-spacing:3px;color:#b1d6c6}
+#intro .kc-title{font-size:clamp(39px,8vw,63px);font-weight:1000;line-height:1;letter-spacing:-2px;margin:6px 0 10px;color:#fff4d2;text-shadow:0 5px 0 #1b2b35,0 7px 0 #0009}
+#intro .kc-title span{color:#f5a447}
+#intro .kc-tagline{font-size:clamp(13px,3.3vw,16px);color:#e0e9df;letter-spacing:.1px;margin:0 0 15px}
+#intro .kc-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-bottom:17px}
+#intro .kc-chips span{font-size:11px;font-weight:800;border:1px solid #ffffff3d;border-radius:22px;padding:7px 10px;background:#ffffff16;color:#e9f4f3}
+#intro button.start{display:flex;align-items:center;justify-content:center;gap:12px;width:min(340px,100%);min-height:59px;margin:0 auto;border:2px solid #ffecad;border-radius:12px;background:linear-gradient(#ffca67,#e58d29);color:#292a23;font-size:clamp(17px,4vw,22px);font-weight:1000;letter-spacing:.4px;box-shadow:inset 0 2px #fff5cd,0 7px 0 #955221,0 13px 20px #0007;cursor:pointer;transition:filter .15s,transform .15s}
+#intro button.start:hover{filter:brightness(1.12);transform:translateY(-2px)}
+#intro button.start:active{transform:translateY(5px);box-shadow:inset 0 2px #fff5cd,0 2px 0 #955221,0 6px 12px #0006}
+#intro .kc-controls{font-size:11px;color:#a8c8d0;line-height:1.55;margin:20px 0 0}
+@keyframes kcFloat{50%{transform:translate(-50%,-6px)}}
+@media (max-height:640px){#intro .kc-art{height:100px;margin-bottom:5px}#intro .welcome{padding-bottom:12px}#intro .kc-title{font-size:42px}#intro .kc-chips{margin-bottom:10px}#intro .kc-controls{margin-top:11px}#intro .kc-character{transform:translateX(-50%) scale(.72);transform-origin:bottom center}}
+
+/* Sammel-Inventar: ausdrücklich getrennt von der unbegrenzten Baupalette. */
+#collectPanel{position:fixed;left:12px;bottom:104px;z-index:3;pointer-events:none;background:#142b40e8;border:1px solid #ffffff72;box-shadow:0 6px 24px #08182750;border-radius:13px;padding:9px 11px;min-width:190px;max-width:min(290px,47vw);font:800 12px system-ui;color:#fff}
+.collectTitle{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;white-space:nowrap}
+#screwCounter{font-size:11px;color:#ffe1a6}.inventoryItems{display:flex;align-items:center;gap:6px;margin-top:8px;min-height:36px}.emptyInventory{font-weight:550;color:#b9d1df;font-size:11px}
+.screwSlot{background:#ffffff14;border:1px solid #ffffff47;border-radius:9px;padding:5px 9px;font-size:13px;color:#e4f2ff;white-space:nowrap}
+#bar::before{content:'BAUPALETTE';position:absolute;top:-15px;left:12px;color:#fff;font:700 10px system-ui;text-shadow:0 2px 3px #000}
+@media (max-width:600px){#collectPanel{left:8px;bottom:91px;min-width:155px;max-width:47vw;padding:6px 7px}.collectTitle{font-size:10px}#screwCounter,.emptyInventory{font-size:9px}.screwSlot{font-size:11px;padding:4px 5px}}
+
+/* Exploration Edition: build/combat controls and toolbar removed */
+#bar,#placeBtn,#removeBtn,#attackBtn,#count,#saveBtn,#resetBtn,
+#adminRain,#adminTower,#adminClear,#adminBridge,#adminHouse,#adminBeacon,#adminGarden,#adminStairs{display:none!important}
+#hpTrack{display:none!important}
+#adventureHud{top:109px}
+#controlStatus{top:211px!important}
+@media(max-width:600px){#adventureHud{top:105px}#controlStatus{top:202px!important}.controls{bottom:max(28px,env(safe-area-inset-bottom) + 10px)}#collectPanel{bottom:165px}}
+#sprintBtn.sprinting{outline:3px solid #fff9a0;background:linear-gradient(145deg,#ffe27c,#f67a22)}#repairStatus{color:#d7f7e6;font-size:11px;margin-top:5px}#npcSpeech{width:min(440px,93vw);max-height:55vh;overflow-y:auto}#npcAccept:disabled{opacity:.55;cursor:not-allowed}#workshopHint{position:fixed;left:50%;bottom:105px;transform:translateX(-50%);background:#102e41df;border:1px solid #ffffff60;color:white;border-radius:12px;padding:7px 12px;font-size:12px;z-index:3;pointer-events:none;white-space:nowrap} @media(max-width:600px){#workshopHint{bottom:160px;font-size:10px;max-width:90vw;white-space:normal;text-align:center}}
+
+/* Repair close-up: self-contained, no textures, works with mouse and touch */
+#repairOverlay{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:clamp(8px,2.5vw,25px);background:rgba(5,14,24,.87);backdrop-filter:blur(9px);pointer-events:auto}
+#repairOverlay.open{display:flex}
+#repairWindow{width:min(850px,100%);max-height:calc(100dvh - 16px);overflow:auto;border:1px solid #9ed5e4a6;border-radius:22px;background:#172b3b;box-shadow:0 22px 70px #000b;color:#effaff}
+#repairTop{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:15px 17px;border-bottom:1px solid #ffffff24;background:linear-gradient(110deg,#214352,#152a3a)}
+#repairTitle{font-size:clamp(16px,2.7vw,22px);font-weight:950}#repairSubtitle{color:#bfdce4;font-size:12px;margin-top:3px}
+#repairClose{flex:0 0 auto;min-width:43px;min-height:43px;border-radius:11px;color:#fff;background:#a64350;border:1px solid #ffc7c8;font-size:25px;font-weight:900;cursor:pointer;touch-action:manipulation}
+#repairCanvas{display:block;width:100%;height:auto;max-height:min(65vh,540px);aspect-ratio: 800 / 470;background:#182d3e;touch-action:none;cursor:grab}
+#repairCanvas:active{cursor:grabbing}
+#repairFooter{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 17px 15px;border-top:1px solid #ffffff25;font-weight:750;font-size:13px}
+#repairInstruction{color:#e5f6e8}#repairProgress{color:#ffd47c}
+@media(max-width:600px){#repairTop{padding:10px}#repairWindow{border-radius:14px}#repairFooter{font-size:11px;padding:10px}#repairCanvas{max-height:56vh}}
+
+/* Namensschilder an jeder Werkstatt, an die 3D-Hausfassade projiziert. */
+#workshopSigns{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.houseSign{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;max-width:180px;padding:5px 10px;border:2px solid #d5bc83;border-radius:6px;background:linear-gradient(180deg,#66472d,#302019);box-shadow:0 3px 9px #000b,inset 0 1px #fff3;color:#fff4d0;font:900 12px/1.3 system-ui;text-align:center;text-shadow:0 1px 3px #000;will-change:transform;display:none}
+.houseSign small{display:block;color:#ffdb91;font-size:10px;font-weight:700}
+
+#carTop{position:fixed;right:13px;top:104px;z-index:7;display:flex;align-items:center;gap:8px;pointer-events:auto}
+#moneyCounter{background:#173f34ee;border:1px solid #86ddac;border-radius:11px;color:#ffefb6;font:900 14px system-ui;padding:9px 12px;box-shadow:0 3px 14px #0005}
+#shopBtn{background:#f5bb52;border:2px solid #ffe4a0;border-radius:11px;color:#263447;font:900 14px system-ui;padding:9px 13px;cursor:pointer}
+#carAction{position:fixed;right:14px;bottom:178px;z-index:7;display:none;background:#358dc1;color:white;border:2px solid #cbf4ff;border-radius:14px;padding:13px 15px;font:900 13px system-ui;cursor:pointer;touch-action:manipulation}
+#shopOverlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:44;background:#06121cd9;backdrop-filter:blur(7px);padding:14px}
+#shopOverlay.open{display:flex}
+#shopWindow{width:min(720px,100%);max-height:90vh;overflow:auto;background:#173248;border:1px solid #a7dce4;border-radius:20px;padding:19px;color:#fff;box-shadow:0 15px 50px #0009;font-family:system-ui}
+#shopWindow h2{margin:0 0 7px;font-size:23px}
+#shopWindow p{color:#c6e0e9;font-size:13px;margin:6px 0 14px}
+.shopHead{display:flex;justify-content:space-between;align-items:start;gap:8px}
+#shopClose{border:0;background:#a64350;color:#fff;border-radius:9px;font-size:24px;padding:3px 12px;cursor:pointer}
+#shopCars{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.shopCar{border:1px solid #8bc6dc7d;border-radius:14px;background:#22475a;padding:14px}
+.shopCar h3{margin:0 0 5px;font-size:17px}.shopCar p{margin:5px 0 11px}
+.shopCar button{width:100%;border:0;border-radius:9px;padding:10px 6px;background:#f8cc6f;color:#17283a;font-weight:900;cursor:pointer}
+.shopCar button:disabled{background:#63808b;color:#d4e5e9;cursor:not-allowed}
+@media(max-width:600px){#carTop{top:70px;right:8px;gap:4px}#moneyCounter,#shopBtn{font-size:11px;padding:7px}#carAction{right:7px;bottom:204px;padding:9px;font-size:11px}}
+
+/* Neue Oberfläche: klare Trennung von Menü, Missionsinfo und Touch-Steuerung. */
+.modeChooser{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.modeChoice{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border:2px solid #ffffff54;background:#163e52;color:#f3fbff;border-radius:12px;padding:12px 8px;cursor:pointer;font:850 13px system-ui;min-height:84px;touch-action:manipulation}
+.modeChoice small{font-size:10px;color:#c1d9e3;font-weight:600;line-height:1.35}
+.modeChoice.selected{border-color:#ffda8a;background:linear-gradient(165deg,#426d66,#294d52);box-shadow:0 0 0 2px #ffc86a29}
+.modeChoice:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+body.no-money #carTop,body.no-money #carAction,body.no-money #shopOverlay,body.no-money #adminMaxMoney{display:none!important}
+/* Den Shop in das obere Bedienfeld integrieren, statt ihn über Quests zu legen. */
+.top{z-index:6;gap:12px;align-items:flex-start}
+.top .stats{max-width:min(620px,75vw);min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.top .stats>div{max-width:100%}
+.top .stats>div:has(> .topBtn){display:flex;justify-content:flex-end;flex-wrap:wrap;gap:5px}
+.top .stats .topBtn{margin:0}
+#adminEntry{margin:0}
+#carTop{position:static;inset:auto;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+#carTop #moneyCounter,#carTop #shopBtn{font-size:12px;padding:7px 10px}
+#hint{top:auto;bottom:15px;left:50%;max-width:52vw;pointer-events:none;transform:translateX(-50%);font-size:11px}
+#adventureHud{top:128px;max-width:315px;max-height:clamp(115px,30vh,220px);overflow:hidden}
+#controlStatus{display:none!important}
+#collectPanel{bottom:18px;left:12px;max-width:280px}
+#workshopHint{bottom:60px}
+#carAction{bottom:72px;right:13px}
+#npcSpeech{bottom:76px}
+/* Auf Desktop benötigt man keine zusätzlichen Touch-Buttons: Tastatur funktioniert. */
+@media (pointer:fine) and (min-width:801px){
+ .controls,#adventureControls{display:none!important}
+}
+@media (max-width:800px), (pointer:coarse){
+ #hint,#workshopHint{display:none!important}
+ .top{top:max(5px,env(safe-area-inset-top));left:7px;right:7px;gap:5px}
+ .top .pane{padding:6px 7px;border-radius:10px}
+ .top .logo{font-size:12px}
+ .top>.pane:first-child{max-width:30vw}
+ .top .stats{max-width:68vw;gap:4px;padding:6px 7px}
+ .top .stats .small{display:none}
+ .top .stats .topBtn,#soundBtn{padding:5px 6px;font-size:10px;margin:0}
+ #adminEntry{gap:4px}
+ #adminCode{width:88px;font-size:11px;padding:5px}
+ #carTop{gap:5px}
+ #carTop #moneyCounter,#carTop #shopBtn{font-size:10px;padding:5px 7px}
+ #adventureHud{top:clamp(130px,24vh,175px);left:7px;max-width:48vw;max-height:120px;font-size:10px;padding:7px 8px;overflow:hidden}
+ #adventureHud>div:last-child{display:none}
+ #questTitle{font-size:11px}
+ #collectPanel{left:8px;bottom:calc(120px + env(safe-area-inset-bottom));min-width:0;width:min(176px,47vw);max-width:47vw;padding:6px}
+ #collectPanel .inventoryItems{flex-wrap:wrap;max-height:45px;overflow:hidden;min-height:22px;margin-top:3px}
+ .controls{left:8px;right:8px;bottom:calc(9px + env(safe-area-inset-bottom));align-items:flex-end;gap:8px;display:flex}
+ .controls .stick{flex:none;width:92px;height:92px}
+ .controls .knob{width:42px;height:42px}
+ .controls .actions{max-width:200px;width:174px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:stretch;justify-items:stretch}
+ .controls .actions .round,.controls .actions #talkBtn,.controls .actions #diveBtn,.controls .actions #carAction{position:static;inset:auto;transform:none;width:100%;height:52px;min-height:52px;border-radius:13px;font-size:9px;padding:3px;box-shadow:none;line-height:1.1}
+ .controls .actions #talkBtn,.controls .actions #diveBtn{background:#318e8b;border:2px solid #fffa;color:#fff;font-weight:900;cursor:pointer}
+ .controls .actions #diveBtn{background:#277fb6}
+ .controls .actions #carAction{background:#358dc1;border:2px solid #cbf4ff;color:#fff;font-weight:850;font-size:8px;white-space:normal}
+ .controls .actions #adventureControls{display:contents;position:static;inset:auto}
+ #npcSpeech{bottom:calc(145px + env(safe-area-inset-bottom));max-width:min(440px,92vw);max-height:45vh}
+ #adminPanel{top:118px;bottom:10px;max-height:calc(100dvh - 128px)}
+ #shopOverlay.open{align-items:center}
+}
+@media(max-width:410px){
+ .top .stats .topBtn,#soundBtn{font-size:9px;padding:4px}
+ #carTop #shopBtn{font-size:9px}
+ .controls .actions{width:157px;gap:4px}
+ .controls .actions .round,.controls .actions #talkBtn,.controls .actions #diveBtn,.controls .actions #carAction{height:48px;min-height:48px;font-size:8px}
+ .controls .stick{width:78px;height:78px}
+ #collectPanel{bottom:115px}
+ .modeChooser{gap:6px}
+ .modeChoice{font-size:11px;min-height:74px;padding:8px 6px}
+}
+@media(max-height:520px){
+ #adventureHud{top:110px;max-height:75px}
+ #collectPanel{bottom:92px}
+ .controls .actions .round,.controls .actions #talkBtn,.controls .actions #diveBtn,.controls .actions #carAction{min-height:38px;height:38px}
+ .controls .stick{width:70px;height:70px}
+ #adminPanel{top:77px;max-height:calc(100dvh - 85px)}
+}
+
+/* Premium rainbow vehicle in the car shop. */
+.rainbowShopCar{border:2px solid #e8c1ff!important;background:linear-gradient(135deg,#67348d,#193d68 50%,#245e53)!important;box-shadow:0 0 18px #d782f155}
+.rainbowShopCar h3{color:#fff3a7;text-shadow:0 1px 5px #311b50}
+.rainbowShopCar button:not(:disabled){background:linear-gradient(90deg,#ff9b9b,#ffe280,#a4ffc0,#8fd8ff,#d6acff)!important}
+
+/* Kolpcraft mobile touch controls: stable touch grid and safe-area support. */
+#mobileCameraBtn,#mobileHelp{display:none}
+#removeBtn,#placeBtn,#attackBtn{display:none!important}
+@media (max-width:800px), (pointer:coarse){
+  #mobileCameraBtn{display:block}
+  #mobileHelp{display:block;position:fixed;left:50%;bottom:calc(145px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;pointer-events:none;background:#102e41b8;border:1px solid #ffffff50;border-radius:20px;padding:5px 11px;text-align:center;font:700 10px system-ui;color:#e3fcff;white-space:nowrap;max-width:90vw}
+  #mobileHelp span{color:#ffde9e;margin:0 6px}
+  .controls{position:fixed!important;z-index:6;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));display:flex!important;align-items:flex-end;justify-content:space-between;gap:14px;pointer-events:none}
+  .controls .stick{display:block!important;pointer-events:auto!important;flex:0 0 106px;width:106px;height:106px;background:radial-gradient(circle,#285b77a8,#0c3049d9);border:2px solid #d5faff;box-shadow:0 3px 19px #0008;z-index:7}
+  .controls .knob{width:48px;height:48px;box-shadow:0 2px 8px #0008;pointer-events:none}
+  .controls .actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-content:end;align-items:stretch;width:min(218px,55vw);max-width:218px;gap:6px;pointer-events:auto}
+  .controls .actions .round,.controls .actions #talkBtn,.controls .actions #diveBtn,.controls .actions #carAction{position:static;inset:auto;min-width:0;width:100%;height:55px;min-height:55px;max-height:55px;box-shadow:0 2px 10px #0008;border:2px solid #ffffffa9;border-radius:12px;line-height:1.04;font-size:10px;font-weight:850;touch-action:none}
+  .controls .actions #adventureControls{display:contents;position:static}
+  .controls .actions #carAction{display:none;font-size:9px}
+  #adventureHud{top:clamp(115px,23vh,165px);max-width:min(47vw,240px);max-height:100px;overflow:hidden}
+  #collectPanel{bottom:calc(127px + env(safe-area-inset-bottom));max-width:43vw;pointer-events:none}
+  #npcSpeech{bottom:calc(146px + env(safe-area-inset-bottom));max-height:42dvh;overflow:auto}
+  #shopOverlay,#repairOverlay{z-index:50}
+  .top{max-height:116px;overflow:visible}
+  .top .stats{max-width:67vw}
+}
+@media (max-width:400px){
+  .controls .stick{flex-basis:83px;width:83px;height:83px}
+  .controls .knob{width:38px;height:38px}
+  .controls .actions{width:min(185px,54vw);gap:4px}
+  .controls .actions .round,.controls .actions #talkBtn,.controls .actions #diveBtn,.controls .actions #carAction{height:46px;min-height:46px;max-height:46px;font-size:8px}
+  #mobileHelp{bottom:calc(112px + env(safe-area-inset-bottom));font-size:9px}
+  #collectPanel{bottom:calc(103px + env(safe-area-inset-bottom))}
+}
+@media (max-height:530px) and (pointer:coarse){
+  #mobileHelp{display:none}
+  .controls .stick{flex-basis:74px;width:74px;height:74px}
+  .controls .knob{width:34px;height:34px}
+  .controls .actions{grid-template-columns:repeat(4,minmax(0,1fr));width:min(295px,63vw);max-width:295px;gap:3px}
+  .controls .actions .round,.controls .actions #talkBtn,.controls .actions #diveBtn,.controls .actions #carAction{height:38px;min-height:38px;max-height:38px;font-size:8px}
+  #collectPanel{bottom:calc(85px + env(safe-area-inset-bottom));max-height:65px;overflow:hidden}
+  #adventureHud{top:75px;max-height:65px}
+  #npcSpeech{bottom:calc(90px + env(safe-area-inset-bottom))}
+}
+
+/* Always-visible control scheme toggle, independent of screen width. */
+#controlSchemeBtn{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:24;min-height:44px;padding:10px 13px;border:2px solid #c8efff;border-radius:13px;background:#11384df2;color:white;box-shadow:0 6px 20px #0008;font:800 12px system-ui;cursor:pointer;touch-action:manipulation;pointer-events:auto}
+body.control-pc .controls,body.control-pc #adventureControls,body.control-pc #mobileHelp{display:none!important}
+body.control-pc #carAction{bottom:76px}
+body.control-mobile .controls{position:fixed!important;z-index:6!important;left:max(8px,env(safe-area-inset-left))!important;right:max(8px,env(safe-area-inset-right))!important;bottom:calc(73px + env(safe-area-inset-bottom))!important;display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:8px;pointer-events:none}
+body.control-mobile .controls .stick{display:block!important;pointer-events:auto!important;flex:0 0 98px;width:98px;height:98px;background:radial-gradient(circle,#285b77a8,#0c3049d9);border:2px solid #d5faff;z-index:7}
+body.control-mobile .controls .knob{width:44px;height:44px;pointer-events:none}
+body.control-mobile .controls .actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:min(218px,55vw);max-width:218px;gap:5px;pointer-events:auto}
+body.control-mobile .controls .actions #adventureControls{display:contents!important;position:static!important}
+body.control-mobile .controls .actions .round,body.control-mobile .controls .actions #talkBtn,body.control-mobile .controls .actions #diveBtn,body.control-mobile .controls .actions #carAction{position:static!important;inset:auto!important;display:block;min-width:0;width:100%!important;height:51px!important;min-height:51px!important;max-height:51px!important;border-radius:12px;box-shadow:0 2px 10px #0008;font-size:9px;touch-action:none}
+body.control-mobile #mobileCameraBtn{display:block!important}
+body.control-mobile #mobileHelp{display:block;position:fixed;left:50%;bottom:calc(202px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;pointer-events:none;background:#102e41b8;border:1px solid #ffffff50;border-radius:20px;padding:5px 11px;text-align:center;font:700 10px system-ui;color:#e3fcff;white-space:nowrap;max-width:90vw}
+body.control-mobile #collectPanel{bottom:calc(188px + env(safe-area-inset-bottom));max-width:43vw}
+body.control-mobile #npcSpeech{bottom:calc(195px + env(safe-area-inset-bottom));max-height:40dvh}
+body.control-mobile #carAction{bottom:calc(202px + env(safe-area-inset-bottom))}
+@media (max-width:400px){body.control-mobile .controls .stick{flex-basis:78px;width:78px;height:78px}body.control-mobile .controls .actions{width:min(185px,54vw)}body.control-mobile .controls .actions .round,body.control-mobile .controls .actions #talkBtn,body.control-mobile .controls .actions #diveBtn{height:44px!important;min-height:44px!important;max-height:44px!important;font-size:8px}body.control-mobile #mobileHelp{display:none}}
+@media (max-height:520px){body.control-mobile .controls .stick{flex-basis:70px;width:70px;height:70px}body.control-mobile .controls .actions{grid-template-columns:repeat(4,minmax(0,1fr));width:min(290px,62vw);max-width:290px}body.control-mobile .controls .actions .round,body.control-mobile .controls .actions #talkBtn,body.control-mobile .controls .actions #diveBtn{height:38px!important;min-height:38px!important;max-height:38px!important}body.control-mobile #mobileHelp{display:none}}
+</style></head><body><div id="repairOverlay" aria-hidden="true"><section id="repairWindow" role="dialog" aria-modal="true" aria-label="Reparatur-Werkbank"><header id="repairTop"><div><div id="repairTitle">🔧 Reparatur-Werkbank</div><div id="repairSubtitle">Werkzeug bereit</div></div><button id="repairClose" type="button" title="Reparatur schließen" aria-label="Reparatur schließen">×</button></header><canvas id="repairCanvas" width="800" height="470" aria-label="Reparaturansicht: Schrauben aus einer seitlichen Ablage einsetzen und festdrehen"></canvas><footer id="repairFooter"><span id="repairInstruction">Schraube von links einsetzen und im Uhrzeigersinn drehen</span><span id="repairProgress">0 / 2</span></footer></section></div><div id="carTop"><span id="moneyCounter">🪙 0 Münzen</span><button id="shopBtn" type="button">🚗 AUTO-SHOP</button></div><button id="carAction" type="button">🚗 EINSTEIGEN (G)</button><div id="shopOverlay" aria-hidden="true"><section id="shopWindow" role="dialog" aria-modal="true" aria-label="Auto-Shop"><div class="shopHead"><div><h2>🚗 Kolpcraft Auto-Shop</h2><p>Verdiene Münzen durch Reparaturen. Kaufe Autos und fahre selbst!</p></div><button id="shopClose" type="button" title="Shop schließen">×</button></div><p id="shopMoney">🪙 0 Münzen</p><div id="shopCars"></div></section></div><div id="workshopSigns" aria-label="Beschriftete Werkstätten"></div><button id="controlSchemeBtn" type="button" title="Zwischen Handy- und PC-Steuerung wechseln" aria-label="Steuerung wechseln">📱 Handy-Steuerung</button><div id="sky"></div><canvas id="game" aria-label="3D-Blockwelt"></canvas><canvas id="fx" aria-hidden="true"></canvas><div id="hud"><div class="top"><div class="pane"><div class="logo">⛏️ KOLPCRAFT</div><div class="small">SOLO · ENDLOSE WELT</div></div><div class="pane stats"><div id="count">Erkundungsmodus</div><div class="small" id="mode">Erkunden · Kamera außen</div><div><button id="soundBtn" title="Geräusche an oder aus">🔊 Ton an</button> <button id="cameraBtn" class="topBtn">👁 Perspektive</button> <button id="saveBtn" class="topBtn">💾 Speichern</button> <button id="resetBtn" class="topBtn">↻ Welt zurücksetzen</button></div><div><button id="outfitBtn" class="topBtn" title="Figur">👕 Neues Outfit</button></div><div id="adminEntry"><input id="adminCode" type="text" placeholder="Geheimcode" aria-label="Geheimcode" autocomplete="off" spellcheck="false"><button id="adminOpen" class="topBtn">🔐 OK</button></div></div></div><div id="hint">WASD laufen · G Auto ein-/aussteigen · Shop oben rechts · Shift rennen (im Wasser tauchen) · F reden · Quests annehmen · Ersatzteile finden · Leertaste springen/schwimmen · E Flug · V Kamera</div><div id="adminPanel" aria-label="Admin-Menü"><button id="adminClose">✕</button><h2>👑 Admin-Konsole</h2><p>Admin-Effekte in deiner eigenen Welt (ohne Bauen und Abbauen). Drücke die Knöpfe zum Aktivieren oder Deaktivieren.</p><div id="adminGrid"><button class="adminAction" id="adminSpeed">⚡ Turbo-Tempo</button><button class="adminAction" id="adminJump">🦘 Mega-Sprung</button><button class="adminAction" id="adminGiant">🤖 Riesen-Figur</button><button class="adminAction" id="adminDisco">🌈 Disco-Welt</button><button class="adminAction" id="adminRain">🧱 Block-Regen!</button><button class="adminAction" id="adminFly">🚀 Flugmodus</button><button class="adminAction" id="adminTower">🏰 Turm erschaffen</button><button class="adminAction" id="adminClear">🧹 Chaos rückgängig</button>
+<button class="adminAction" id="adminHome">🏠 Zum Start teleportieren</button>
+<button class="adminAction" id="adminExplore">🧭 Fernreise</button>
+<button class="adminAction" id="adminBridge">🌉 Brücke bauen</button>
+<button class="adminAction" id="adminHouse">🏡 Haus erschaffen</button>
+<button class="adminAction" id="adminBeacon">💡 Lichttürme</button>
+<button class="adminAction" id="adminGarden">🌳 Kleiner Garten</button>
+<button class="adminAction" id="adminLowGravity">🌙 Mond-Schwerkraft</button>
+<button class="adminAction" id="adminGhost">👻 Durch Wände</button>
+<button class="adminAction" id="adminSky">🌌 Nachtmodus</button>
+<button class="adminAction" id="adminStairs">🪜 Himmels-Treppe</button><button class="adminAction" id="adminAllScrews">🔩 36 Schrauben geben</button><button class="adminAction" id="adminMaxMoney">🪙 Maximales Geld</button>
+</div></div><div id="adventureHud"><div id="questTitle">🗺️ Mission: Sprich mit Mira</div><div id="questText">Suche Mira nahe dem Start (F).</div><div style="margin-top:7px">⭐ <span id="xpNum">0</span> XP</div><div style="margin-top:5px;color:#b9f4e5">🏠 Toni 17/9 · Lina 33/18 · Ben 46/33 · Nele 59/33 · Alex 74/52 · Mia 89/73 · Leo 114/60 · Zoe 128/95</div></div><div id="npcSpeech" role="dialog"><div id="npcWords"></div><button id="npcAccept">Weiter</button><button id="npcClose">Schließen</button></div><div id="adventureControls"><button id="talkBtn">💬<br>REDEN</button><button id="attackBtn">⚔️<br>ANGRIFF</button><button id="diveBtn">🌊<br>TAUCHEN</button></div><div id="controlStatus" aria-live="off" style="position:absolute;left:12px;top:118px;padding:7px 10px;background:#102e41ce;border:1px solid #ffffff50;border-radius:10px;font:700 12px system-ui;pointer-events:none;color:white">🎮 WASD bereit</div><div id="workshopHint">🏠 Betritt die Werkstatt und sprich mit dem NPC (F)</div><div id="mobileHelp" aria-hidden="true">🕹️ Bewegen <span>•</span> 👆 Rechts wischen = umsehen</div><div id="crosshair"></div><div id="notice"></div><section id="collectPanel" aria-label="Sammel-Inventar"><div class="collectTitle">🎒 INVENTAR <span id="screwCounter">0 Schrauben</span></div><div id="inventoryItems" class="inventoryItems"><span class="emptyInventory">Noch leer – finde Schrauben!</span></div></section><div class="controls"><div id="stick" class="stick"><div id="knob" class="knob"></div></div><div class="actions"><button class="round blue" id="flyBtn">🚀<br>FLUG</button><button class="round green" id="sprintBtn" aria-label="Rennen gedrückt halten">🏃<br>RENNEN</button><button class="round blue" id="jumpBtn">⬆<br>SPRUNG</button><button class="round" id="mobileCameraBtn" type="button" aria-label="Kamera wechseln">👁<br>KAMERA</button><button class="round green" id="removeBtn">⛏<br>ABBAU</button><button class="round" id="placeBtn">＋<br>BAUEN</button></div></div><div id="bar"></div></div><div id="intro"><div class="welcome">
+<div class="kc-art" aria-hidden="true"><div class="kc-sun"></div><div class="kc-hill one"></div><div class="kc-hill two"></div><div class="kc-block block-one"></div><div class="kc-block block-two"></div><div class="kc-block block-three"></div><div class="kc-character"><span class="kc-head"></span><span class="kc-body"></span><span class="kc-arm arm-left"></span><span class="kc-arm arm-right"></span><span class="kc-leg leg-left"></span><span class="kc-leg leg-right"></span></div></div>
+<div class="kc-label">DEIN EIGENES 3D-ABENTEUER</div>
+<h1 class="kc-title">KOLP<span>CRAFT</span></h1>
+<p class="kc-tagline">Erkunde die detailreichere 3D-Welt mit schärferer Grafik, natürlicheren Oberflächen und besserem Licht. In Häusern wechselst du automatisch in die Ich-Perspektive! Wähle selbst, ob du mit oder ohne Geldsystem spielen möchtest!</p>
+<div class="kc-chips"><span>🌳 Endlose Welt</span><span>🗺️ Abenteuer & Quests</span><span>🔧 Reparieren</span><span>🚗 Autos optional</span><span>🔩 Schrauben und Ersatzteile finden</span></div>
+<div class="modeChooser" role="group" aria-label="Spielmodus auswählen">
+  <button type="button" class="modeChoice selected" id="modeWithMoney" aria-pressed="true">🪙 Mit Geld spielen<small>Reparaturen verdienen Münzen · Auto-Shop</small></button>
+  <button type="button" class="modeChoice" id="modeWithoutMoney" aria-pressed="false">🌿 Ohne Geld spielen<small>Nur entdecken und reparieren · kein Shop</small></button>
+</div>
+<button class="start" id="start" type="button"><span aria-hidden="true">▶</span> SPIEL STARTEN</button>
+<p class="kc-controls">WASD bewegen / fahren · G Auto ein- und aussteigen · F sprechen / reparieren<br>Auf dem Handy: links Joystick · rechts wischen zum Umsehen · Touch-Knöpfe zum Springen, Rennen, Reden und Autofahren</p>
+</div></div><div id="error">3D-Grafik konnte nicht gestartet werden. Bitte aktiviere WebGL im Browser oder probiere Chrome, Safari oder Edge.</div><script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),canvas=$('game');const gl=canvas.getContext('webgl',{antialias:true,alpha:true,depth:true,powerPreference:'high-performance'});if(!gl){$('error').style.display='flex';return;}
+// Gewählter Modus wird erst beim Start aktiv; Geldspielstände bleiben erhalten.
+let moneyMode=true;
+const modeMoneyBtn=$('modeWithMoney'),modeFreeBtn=$('modeWithoutMoney');
+function setMoneyMode(enabled){
+ moneyMode=!!enabled;
+ document.body.classList.toggle('no-money',!moneyMode);
+ modeMoneyBtn.classList.toggle('selected',moneyMode);modeFreeBtn.classList.toggle('selected',!moneyMode);
+ modeMoneyBtn.setAttribute('aria-pressed',String(moneyMode));modeFreeBtn.setAttribute('aria-pressed',String(!moneyMode));
+ $('adminMaxMoney').disabled=!moneyMode;
+ $('hint').textContent=moneyMode?'WASD laufen · G Auto · F reden · Shift rennen · Quests & Reparaturen':'WASD laufen · F reden · Shift rennen · Schrauben finden · Reparieren';
+}
+modeMoneyBtn.addEventListener('click',()=>setMoneyMode(true));
+modeFreeBtn.addEventListener('click',()=>setMoneyMode(false));
+// Buttons teilen sich auf Mobilgeräten ein Raster statt übereinanderzuliegen.
+document.querySelector('.stats').appendChild($('carTop'));
+document.querySelector('.actions').appendChild($('adventureControls'));
+function placeCarAction(){
+ const docked=matchMedia('(max-width:800px), (pointer:coarse)').matches;
+ const target=docked?document.querySelector('.actions'):document.body;
+ if($('carAction').parentElement!==target)target.appendChild($('carAction'));
+}
+placeCarAction();
+addEventListener('resize',placeCarAction);
+let W=innerWidth,H=innerHeight,DPR=1,playing=false,third=true,fly=false,buildMode='place',selected=0,last=0,elapsed=0,noticeT=0,blocksPlaced=0,dirty=true,saveT=0;
+let adminUnlocked=false,superSpeed=false,superJump=false,giant=false,disco=false,dress=false,lowGravity=false,ghost=false,night=false;
+const LAKE={x:97,z:37,rx:23,rz:19,waterY:1.55};let swimming=false;
+function waterDist(x,z){const dx=(x-LAKE.x)/LAKE.rx,dz=(z-LAKE.z)/LAKE.rz;return dx*dx+dz*dz}
+function inWater(x,z){return waterDist(x,z)<.94}
+let adminChanges=new Map();const SIZE=72,materials=[{name:'Kupfer',color:'#cb875b',rgb:[.74,.35,.17],id:1,emoji:'🟠'},{name:'Stein',color:'#87939b',rgb:[.43,.49,.52],id:2,emoji:'🪨'},{name:'Holz',color:'#9b704b',rgb:[.55,.34,.19],id:3,emoji:'🪵'},{name:'Glas',color:'#6db9c8',rgb:[.31,.68,.77],id:4,emoji:'🧊'},{name:'Ziegel',color:'#bd6159',rgb:[.65,.27,.25],id:5,emoji:'🧱'},{name:'Blätter',color:'#60a579',rgb:[.23,.57,.34],id:6,emoji:'🌿'},{name:'Licht',color:'#f9d776',rgb:[1,.8,.36],id:7,emoji:'💡'}];
+let cells=new Map();const key=(x,y,z)=>`${x},${y},${z}`,get=(x,y,z)=>cells.get(key(x,y,z)),put=(x,y,z,id)=>{cells.set(key(x,y,z),id);dirty=true},del=(x,y,z)=>{cells.delete(key(x,y,z));dirty=true};
+function isSolid(x,y,z){return y===0 || get(x,y,z)!==undefined}const random=(n)=>{let v=Math.sin(n*127.1+78)*43758.5453;return v-Math.floor(v)};
+function makeWorld(){cells.clear();adminChanges.clear();for(let x=0;x<SIZE;x++)for(let z=0;z<SIZE;z++)put(x,0,z,((x+z)%11===0)?2:0); // grass is material 0
+ // original signature architecture: copper observatory, mosaic plaza, gateway, trees
+ for(let x=5;x<11;x++)for(let z=5;z<11;z++)put(x,1,z,2);
+ for(let y=2;y<7;y++)for(const [x,z] of [[5,5],[10,5],[5,10],[10,10]])put(x,y,z,1);
+ for(let x=5;x<=10;x++)for(let z=5;z<=10;z++)if(x===5||x===10||z===5||z===10)put(x,7,z,1);
+ for(let x=6;x<10;x++)for(let z=6;z<10;z++)put(x,7,z,4);
+ for(let x=13;x<22;x++)for(let z=6;z<13;z++)put(x,1,z,2);
+ for(let x=14;x<21;x++)for(let z=7;z<12;z++)if(x===14||x===20||z===7||z===11)for(let y=2;y<=4;y++)put(x,y,z,y===3&&((x+z)%4===0)?4:5);
+ for(let x=13;x<22;x++)for(let z=6;z<13;z++)if((x+z)%2===0)put(x,5,z,1);
+ for(let y=1;y<6;y++)for(let z=16;z<=22;z++){put(5,y,z,3);put(11,y,z,3)}for(let z=16;z<=22;z++)for(let x=5;x<=11;x++)put(x,6,z,3);
+ for(const [x,z] of [[24,6],[24,22],[6,25],[18,23],[3,15]]){for(let y=1;y<=4;y++)put(x,y,z,3);for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(let dy=4;dy<=6;dy++)if(Math.abs(dx)+Math.abs(dz)+Math.abs(dy-5)<5){const xx=x+dx,zz=z+dz;if(xx>=0&&xx<SIZE&&zz>=0&&zz<SIZE)put(xx,dy,zz,6)}}
+ // lanterns and glass garden pillars
+ for(let x=2;x<SIZE;x+=8)for(let z=3;z<SIZE;z+=9){if(!isSolid(x,1,z)){put(x,1,z,2);put(x,2,z,7)}}
+ // New districts beyond the original 30 x 30 area; old builds remain untouched.
+ // Pale-stone avenues connecting open construction fields.
+ for(let x=30;x<SIZE-2;x++)for(let z=29;z<33;z++)put(x,0,z,2);
+ for(let z=30;z<SIZE-2;z++)for(let x=32;x<36;x++)put(x,0,z,2);
+ // Market square and copper-roofed pavilions in the northeast.
+ for(let x=41;x<=56;x++)for(let z=9;z<=23;z++)put(x,0,z,2);
+ for(const [cx,cz] of [[45,13],[53,13],[45,21],[53,21]]){
+   for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)put(cx+dx,1,cz+dz,3);
+   for(let y=2;y<6;y++)for(const [dx,dz] of [[-2,-2],[-2,2],[2,-2],[2,2]])put(cx+dx,y,cz+dz,1);
+   for(let dx=-3;dx<=3;dx++)for(let dz=-3;dz<=3;dz++)if(Math.abs(dx)+Math.abs(dz)<=5)put(cx+dx,6,cz+dz,1);
+   put(cx,7,cz,7);
+ }
+ // Southern glass greenhouse, with wooden paths and greenery.
+ for(let x=9;x<=23;x++)for(let z=42;z<=58;z++)if(x===9||x===23||z===42||z===58)put(x,1,z,3);
+ for(let x=9;x<=23;x++)for(let z=42;z<=58;z++)if((x===9||x===23||z===42||z===58)&&((x+z)%4!==0))for(let y=2;y<=4;y++)put(x,y,z,4);
+ for(let x=9;x<=23;x++)for(let z=42;z<=58;z++)if((x+z)%2===0)put(x,5,z,4);
+ for(let x=12;x<=20;x+=4)for(let z=46;z<=54;z+=4)for(let y=1;y<=2;y++)put(x,y,z,6);
+ // Western orchard and compact trees. Terrain is intentionally left flat for free building.
+ for(let x=39;x<=67;x+=7)for(let z=40;z<=64;z+=8){
+    const offset=Math.floor(random(x*17+z)*3)-1,px=x+offset,pz=z;
+    for(let y=1;y<=4;y++)put(px,y,pz,3);
+    for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(let dy=4;dy<=6;dy++)
+      if(Math.abs(dx)+Math.abs(dz)+Math.abs(dy-5)<5)put(px+dx,dy,pz+dz,6);
+ }
+ // Small beacons and stone paths make the expanded world easy to navigate.
+ for(let z=35;z<68;z+=9){put(34,1,z,2);put(34,2,z,7)}
+ dirty=true;blocksPlaced=0;
+}
+
+// Permanently accessible interiors. Only fixed workshop scenery is changed; player building stays disabled.
+function prepareWorkshops(){
+  // The original brick house at x14..20, z7..11 gets a two-block-wide doorway.
+  for(let x=17;x<=18;x++)for(let y=1;y<=4;y++)for(let z=11;z<=12;z++)del(x,y,z);
+  for(let x=15;x<=19;x++)for(let z=8;z<=10;z++)for(let y=1;y<=4;y++)del(x,y,z);
+  for(let x=15;x<=19;x++)for(let z=8;z<=10;z++)put(x,0,z,3);
+  // Door lintel / visible workshop entrance.
+  put(17,5,11,7);put(18,5,11,7);
+  // Second standalone workshop with proper walls, floor, roof and walk-through door.
+  for(let x=29;x<=37;x++)for(let z=14;z<=22;z++){
+    put(x,0,z,3);
+    for(let y=1;y<=4;y++){
+      if(x===29||x===37||z===14||z===22)put(x,y,z,(x+z+y)%7===0?4:5);
+      else del(x,y,z);
+    }
+    put(x,5,z,1);
+  }
+  for(let x=32;x<=33;x++)for(let y=1;y<=4;y++)del(x,y,22);
+  put(32,5,22,7);put(33,5,22,7);
+  // Approach tiles and small lamps outside doors.
+  for(let z=12;z<=14;z++){del(17,1,z);del(18,1,z);put(17,0,z,2);put(18,0,z,2)}
+  for(let z=23;z<=27;z++){put(32,0,z,2);put(33,0,z,2)}
+  // Two extra walk-in repair houses, positioned away from the starter village and lake.
+  for(const [cx,cz,wall,roof] of [[46,33,1,3],[59,33,5,2]]){
+    const left=cx-4,right=cx+4,front=cz+4,back=cz-4;
+    for(let x=left-1;x<=right+1;x++)for(let z=back-1;z<=front+3;z++){
+      // Remove old trees and nearby decorations, leaving a clear approach.
+      for(let y=1;y<=8;y++)del(x,y,z);
+    }
+    for(let x=left;x<=right;x++)for(let z=back;z<=front;z++){
+      put(x,0,z,3);
+      for(let y=1;y<=4;y++){
+        const doorway=(z===front&&x>=cx&&x<=cx+1);
+        if(x===left||x===right||z===back||z===front){
+          if(!doorway)put(x,y,z,(y===3&&((x+z)%6===0))?4:wall);
+        }
+      }
+      put(x,5,z,roof);
+    }
+    // Distinctive illuminated doorway, lamps, approach and workstation bases.
+    put(cx,5,front,7);put(cx+1,5,front,7);
+    for(let z=front+1;z<=front+4;z++)for(let x=cx;x<=cx+1;x++)put(x,0,z,2);
+    for(const x of [left+1,right-1]){put(x,1,back+1,3);put(x,2,back+1,7)}
+  }
+  // Four additional accessible houses: computer, bicycle, lamp, game console.
+  for(const [cx,cz,wall,roof] of [[74,52,1,2],[89,73,5,3],[114,60,2,1],[128,95,3,5]]){
+    const left=cx-4,right=cx+4,front=cz+4,back=cz-4;
+    for(let x=left-2;x<=right+2;x++)for(let z=back-2;z<=front+4;z++)for(let y=1;y<=8;y++)del(x,y,z);
+    for(let x=left;x<=right;x++)for(let z=back;z<=front;z++){
+      put(x,0,z,3);
+      for(let y=1;y<=4;y++){
+        const doorway=(z===front&&x>=cx&&x<=cx+1);
+        if(x===left||x===right||z===back||z===front){
+          if(!doorway)put(x,y,z,(y===3 && (x+z)%6===0)?4:wall);
+        }else del(x,y,z);
+      }
+      put(x,5,z,roof);
+    }
+    put(cx,5,front,7);put(cx+1,5,front,7);
+    for(let z=front+1;z<=front+5;z++)for(let x=cx;x<=cx+1;x++){put(x,0,z,2);for(let y=1;y<=3;y++)del(x,y,z)}
+    for(const x of [left+1,right-1]){put(x,1,back+1,3);put(x,2,back+1,7)}
+  }
+  dirty=true;
+}
+
+function countOwn(){let n=0;for(let [k,id] of cells)if(Number(k.split(',')[1])>1)n++;return n}
+const STORAGE='sonnenhafen-blockatelier-v1';function saveWorld(show=true){try{localStorage.setItem(STORAGE,JSON.stringify([...cells.entries()]));if(show)notice('💾 Welt gespeichert!')}catch{if(show)notice('Speichern im Browser nicht möglich')}}
+function loadWorld(){try{const data=localStorage.getItem(STORAGE);if(data){const entries=JSON.parse(data);if(Array.isArray(entries)&&entries.length>100&&entries.length<150000){
+  // Earlier versions occupied 30x30. Overlay those blocks onto the XL landscape
+  // so saved houses are kept while the newly expanded areas remain available.
+  const legacy=entries.every(([k])=>{const [x,,z]=k.split(',').map(Number);return x<30&&z<30});
+  if(legacy){for(const [k,id] of entries)cells.set(k,id);}
+  else cells=new Map(entries);
+  dirty=true;return true
+}}}catch{}return false}
+function notice(text){$('notice').textContent=text;$('notice').style.opacity=1;noticeT=1.9}
+function updateHud(){$('count').textContent=drivingCar!==null?'🚗 Fahre Auto':'Erkundungsmodus';$('mode').textContent=(swimming&&!fly?'🏊 Schwimmen':fly?'Flugmodus':'Laufen')+' · '+(third?'Außenansicht':'Ich-Perspektive')+' · Erkundung';$('removeBtn').classList.toggle('on',buildMode==='remove');$('placeBtn').classList.toggle('on',buildMode==='place');$('flyBtn').classList.toggle('on',fly)}
+// Shader program: physically inspired diffuse light, fog and tiny procedural material variation.
+function compile(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+const vert=`attribute vec3 aPos; attribute vec3 aNormal; attribute vec3 aColor; attribute float aMat; uniform mat4 uProj; uniform mat4 uView; uniform float uTime; varying vec3 vPos; varying vec3 vNormal; varying vec3 vColor; varying float vMat; varying float vDistance; void main(){
+ vec3 p=aPos;
+ // A single wind field gently moves each 3D leaf without changing the tree buffers.
+ if(aMat>20.5&&aMat<21.5){
+   float phase=aPos.x*1.71+aPos.y*3.13+aPos.z*1.37;
+   float gust=.60+.40*sin(uTime*.43+aPos.x*.04+aPos.z*.06);
+   float sweep=sin(uTime*1.60+phase*.27)*.11+sin(uTime*3.4+phase)*.045;
+   p.x+=sweep*gust;
+   p.z+=cos(uTime*1.27+phase*.39)*.07*gust;
+   p.y+=sin(uTime*2.15+phase)*.045;
+ }
+ vec4 eye=uView*vec4(p,1.);gl_Position=uProj*eye;vPos=p;vNormal=aNormal;vColor=aColor;vMat=aMat;vDistance=length(eye.xyz);
+}`;
+const frag=`precision highp float;
+varying vec3 vPos; varying vec3 vNormal; varying vec3 vColor; varying float vMat; varying float vDistance; uniform float uTime;
+float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float n=mix(mix(mix(hash(i),hash(i+vec3(1.,0.,0.)),f.x),mix(hash(i+vec3(0.,1.,0.)),hash(i+vec3(1.,1.,0.)),f.x),f.y),mix(mix(hash(i+vec3(0.,0.,1.)),hash(i+vec3(1.,0.,1.)),f.x),mix(hash(i+vec3(0.,1.,1.)),hash(i+vec3(1.,1.,1.)),f.x),f.y),f.z);return n;}
+void main(){
+ if(vMat>21.5&&vMat<22.5){
+   float wave=sin(vPos.x*1.35+uTime*1.8)*sin(vPos.z*1.55-uTime*1.4);
+   float ripple=sin((vPos.x+vPos.z)*5.5+uTime*2.7);
+   vec3 blue=mix(vec3(.032,.19,.29),vec3(.15,.55,.63),.50+.24*wave);
+   float tiny=sin(vPos.x*12.3+uTime*2.7)*sin(vPos.z*11.1-uTime*2.1);
+   blue+=vec3(.055,.078,.081)*max(0.,tiny);
+   float sunSpark=pow(max(0.,sin(vPos.x*2.1+vPos.z*.8+uTime*.35)),42.);
+   blue+=vec3(.19,.17,.12)*sunSpark;
+   blue+=vec3(.15,.17,.15)*pow(max(0.,ripple),12.);
+   float haze=smoothstep(36.,160.,vDistance)*.55;
+   gl_FragColor=vec4(mix(blue,vec3(.65,.78,.81),haze),.78);return;
+ }
+ vec3 n=normalize(vNormal); vec3 sun=normalize(vec3(-.44,.82,.39));
+ float lit=max(dot(n,sun),0.); float ambience=.43+max(n.y,0.)*.13;
+ float grain=noise(vPos*4.6),micro=hash(floor(vPos*35.));
+ float fineGrain=noise(vPos*13.8);
+ vec3 col=vColor;
+ if(vMat<.5){
+   // Multiscale grass and compact dirt mottling
+   float patches=noise(vec3(vPos.x*.11,0.,vPos.z*.11));
+   float clumps=noise(vec3(vPos.x*2.9,0.,vPos.z*2.9));
+   float blade=sin(vPos.x*46.+vPos.z*5.)*sin(vPos.z*42.);
+   col*=mix(.67,1.22,patches)*mix(.87,1.13,clumps);
+   col+=vec3(.018,.056,.003)*blade;
+   // Layered grass, damp earth, tiny ground variation.
+   col*=.94+.10*fineGrain;
+   float path=noise(vec3(vPos.x*.038,2.,vPos.z*.038));
+   if(path<.21)col=mix(col,vec3(.37,.33,.23),.24);
+   if(patches<.27)col=mix(col,vec3(.32,.285,.20),.20);
+ }else if(vMat<1.5){
+   // Copper: metal flecks and oxidation
+   col*=.83+.25*noise(vPos*5.5);
+   col=mix(col,vec3(.16,.33,.31),.15*noise(vPos*3.));
+ }else if(vMat<2.5){
+   // Fine stone grains and mineral variation
+   col*=.72+.35*noise(vPos*9.);
+   col*=.88+.20*noise(vPos*26.);
+   float cracks=abs(sin(vPos.x*5.+vPos.z*2.8+noise(vPos)*3.));
+   if(cracks<.035)col*=.75;
+   col+=vec3(.025)*micro;
+ }else if(vMat<3.5){
+   // Wood grain rings and dark knots
+   float rings=sin(vPos.y*25.+noise(vPos*1.6)*6.);
+   col*=.89+.15*rings;
+   col*=.83+.23*noise(vPos*4.);
+   float fibers=sin(vPos.x*53.+noise(vPos*2.)*5.);
+   col*=.96+.04*fibers;
+ }else if(vMat<4.5){
+   // Glass-like highlights without expensive reflection probes
+   float shine=pow(max(dot(reflect(-sun,n),normalize(vec3(.32,.33,.9))),0.),18.);
+   col=mix(col,vec3(.50,.84,.96),.29)+vec3(shine*.24);
+ }else if(vMat<5.5){
+   vec3 cell=floor(vPos*1.5);float grout=min(abs(fract(vPos.x*1.5)-.5),abs(fract(vPos.y*2.1)-.5));
+   col*=grout>.463?.63:.90+.20*hash(cell);
+ }else if(vMat>20.5&&vMat<21.5){
+   // Separate real leaf shapes: varied green tones, translucent-looking highlights.
+   float veins=sin(vPos.y*14.+vPos.x*9.);
+   col*=.92+.10*veins;
+   col+=vec3(.025,.055,.010)*max(dot(n,sun),0.);
+ }else if(vMat<6.5||(vMat>14.5&&vMat<17.0)){
+   // Leaves: broad light and dark clusters, small speckled leaf silhouettes
+   float clusters=noise(vPos*2.2);float sprinkles=hash(floor(vPos*12.));
+   col*=mix(.72,1.20,clusters)*mix(.86,1.12,sprinkles);
+   float leafy=sin(vPos.x*19.+vPos.z*11.)*sin(vPos.y*21.);
+   col*=.92+.08*leafy;
+ }else if(vMat<7.5){col+=vec3(.22,.15,.035);}
+ float diffuse=ambience+.57*lit;
+ // Subtle shadowing in cracks and at the bottom of vertical surfaces.
+ float contact=1.;
+ if(n.y<.3 && vPos.y<2.8 && vMat>0.5 && vMat<18.5)contact=.82+.18*smoothstep(.35,2.8,vPos.y);
+ col*=contact;
+ float spec=pow(max(dot(reflect(-sun,n),normalize(vec3(.32,.42,.83))),0.),25.);
+ col=col*diffuse;
+ if(vMat>0.5&&vMat<5.5)col+=vec3(.075)*spec;
+ // Ambient contact darkening on lower sides
+ if(n.y<-.4) col*=.60;
+ float fog=smoothstep(46.,190.,vDistance)*.78;
+ vec3 haze=vec3(.67,.78,.79);
+ col=mix(col,haze,fog);
+ // Filmic-style highlight rolloff and gently lifted darker surfaces.
+ col=max(col,vec3(0.));
+ col=col/(vec3(1.)+col*.15);
+ col=pow(col,vec3(.91));
+ gl_FragColor=vec4(col,1.);
+}`;
+let program;try{program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vert));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,frag));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));}catch(e){console.error(e);$('error').style.display='flex';return}
+gl.useProgram(program);const loc={pos:gl.getAttribLocation(program,'aPos'),nor:gl.getAttribLocation(program,'aNormal'),col:gl.getAttribLocation(program,'aColor'),mat:gl.getAttribLocation(program,'aMat'),proj:gl.getUniformLocation(program,'uProj'),view:gl.getUniformLocation(program,'uView'),time:gl.getUniformLocation(program,'uTime')};const stride=10*4;
+const faceData=[{d:[1,0,0],v:[[1,0,0],[1,1,0],[1,1,1],[1,0,1]]},{d:[-1,0,0],v:[[0,0,1],[0,1,1],[0,1,0],[0,0,0]]},{d:[0,1,0],v:[[0,1,1],[1,1,1],[1,1,0],[0,1,0]]},{d:[0,-1,0],v:[[0,0,0],[1,0,0],[1,0,1],[0,0,1]]},{d:[0,0,1],v:[[1,0,1],[1,1,1],[0,1,1],[0,0,1]]},{d:[0,0,-1],v:[[0,0,0],[0,1,0],[1,1,0],[1,0,0]]}];const palette=[[.29,.53,.27],...materials.map(m=>m.rgb),
+[.95,.96,.98], // 8 white
+[1,.39,.07], // 9 orange accent
+[1,.76,.44], // 10 warm skin tone (unused)
+[.94,.37,.09], // 11 orange body and arms
+[.81,.85,.9], // 12 pale seams
+[.25,.25,.29], // 13 face and details
+[.08,.09,.11], // 14 black trousers
+[.16,.41,.23], // 15 darker fir foliage
+[.36,.63,.32], // 16 lighter canopy foliage
+[.16,.24,.14], // 17 ground shadow / moss
+[.47,.45,.39], // 18 scattered stones
+[.78,.84,.9], // 19 silver metal screw
+[.27,.33,.41], // 20 metallic groove / screw shadow
+[.34,.66,.29] // 21: individual wind-blown leaf (22 water uses an explicit custom color)
+];
+function pushCube(a,x,y,z,id,sc=[1,1,1],onlyVisible=false){const color=palette[id]||palette[1];for(const face of faceData){const [nx,ny,nz]=face.d;if(onlyVisible&&isSolid(x+nx,y+ny,z+nz))continue;const v=face.v;for(const k of [0,1,2,0,2,3]){const vv=v[k];a.push(x+vv[0]*sc[0],y+vv[1]*sc[1],z+vv[2]*sc[2],nx,ny,nz,color[0],color[1],color[2],id)}}}
+let groundBuffer=gl.createBuffer(),groundCount=0,groundOriginX=Infinity,groundOriginZ=Infinity,worldBuffer=gl.createBuffer(),worldCount=0,characterBuffer=gl.createBuffer(),charCount=0,selectBuffer=gl.createBuffer(),selectCount=0;
+// Stream a low-poly ground mesh around the player. The coordinates shift every 64m,
+// keeping the horizon beyond the camera's far plane without using huge textures.
+function updateGround(){
+ const ox=Math.floor(player.x/64)*64,oz=Math.floor(player.z/64)*64;
+ if(ox===groundOriginX&&oz===groundOriginZ)return;
+ groundOriginX=ox;groundOriginZ=oz;
+ const a=[],col=[.29,.53,.27],N=10,STEP=64;
+ function vertex(x,y,z,color=col,mat=0){a.push(x,y,z,0,1,0,...color,mat)}
+ function quad(x,z,step,y,color,mat){vertex(x,y,z,color,mat);vertex(x+step,y,z,color,mat);vertex(x+step,y,z+step,color,mat);vertex(x,y,z,color,mat);vertex(x+step,y,z+step,color,mat);vertex(x,y,z+step,color,mat)}
+ for(let dx=-N;dx<N;dx++)for(let dz=-N;dz<N;dz++){
+   const x=ox+dx*STEP,z=oz+dz*STEP;
+   if(x>LAKE.x+LAKE.rx+4||x+STEP<LAKE.x-LAKE.rx-4||z>LAKE.z+LAKE.rz+4||z+STEP<LAKE.z-LAKE.rz-4){quad(x,z,STEP,.998,col,0);continue}
+   for(let xx=x;xx<x+STEP;xx+=2)for(let zz=z;zz<z+STEP;zz+=2){
+     const r=waterDist(xx+1,zz+1);
+     const inLake=r<.96;
+     const bottom=inLake?-3.3:0.998;
+     const color=inLake?[.37,.36,.25]:r<1.38?[.68,.56,.37]:col;
+     quad(xx,zz,2,bottom,color,inLake?2:0);
+   }
+ }
+ const vertices=new Float32Array(a);gl.bindBuffer(gl.ARRAY_BUFFER,groundBuffer);
+ gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);groundCount=vertices.length/10;
+}
+function rebuild(){const data=[];for(const [k,id] of cells){const [x,y,z]=k.split(',').map(Number);if(y===0&&id===0)continue;pushCube(data,x,y,z,id,[1,1,1],true)}const arr=new Float32Array(data);gl.bindBuffer(gl.ARRAY_BUFFER,worldBuffer);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);worldCount=arr.length/10;dirty=false}
+function transformCube(a,x,y,z,sx,sy,sz,id,rotate=0){const color=palette[id]||palette[1],co=Math.cos(rotate),si=Math.sin(rotate);for(const face of faceData){const [nx,ny,nz]=face.d;for(const k of [0,1,2,0,2,3]){const p=face.v[k],rx=(p[0]-.5)*sx,rz=(p[2]-.5)*sz;const px=x+rx*co+rz*si,py=y+p[1]*sy,pz=z+rz*co-rx*si;const nnx=nx*co+nz*si,nnz=nz*co-nx*si;a.push(px,py,pz,nnx,ny,nnz,...color,id)}}}
+// KOLPCRAFT: 10 sammelbare 3D-Schrauben, im Radius 100 vom Startpunkt.
+const SCREW_ORIGIN={x:22.5,z:19.5}, SCREW_TOTAL=36;
+let screwItems=[],screwCount=0, screwsFound=0;
+const screwBuffer=gl.createBuffer();let screwVertices=0;
+function makeScrewItems(){
+  screwCount=0;screwsFound=0;
+  screwItems=[];
+  // Deterministic places. They do not spawn inside buildings, water or other blocks.
+  for(let i=0;i<SCREW_TOTAL;i++){
+    const angle=(i*.61803398875+.19)*Math.PI*2;
+    const radius=13+(i%13)*8.5;
+    let found=null;
+    for(let tryNum=0;tryNum<140;tryNum++){
+      const a=angle+tryNum*.22,r=radius+((tryNum%9)-4)*1.5;
+      if(r<8||r>136)continue;
+      const x=Math.round(SCREW_ORIGIN.x+Math.cos(a)*r)+.5;
+      const z=Math.round(SCREW_ORIGIN.z+Math.sin(a)*r)+.5;
+      if(Math.hypot(x-SCREW_ORIGIN.x,z-SCREW_ORIGIN.z)>140)continue;
+      if(inWater(x,z)||isSolid(Math.floor(x),1,Math.floor(z))||isSolid(Math.floor(x),2,Math.floor(z)))continue;
+      if(Math.hypot(x-22.5,z-19.5)<9)continue;
+      if(screwItems.some(s=>Math.hypot(s.x-x,s.z-z)<7))continue;
+      found={id:i,x,z,collected:false};break;
+    }
+    if(found)screwItems.push(found);
+  }
+  // Additional fallback searches for unusual player-saved construction layouts.
+  for(let j=0;screwItems.length<SCREW_TOTAL&&j<6000;j++){
+    const a=j*2.39996323,r=12+(j%124);
+    const x=Math.floor(SCREW_ORIGIN.x+Math.cos(a)*r)+.5;
+    const z=Math.floor(SCREW_ORIGIN.z+Math.sin(a)*r)+.5;
+    if(Math.hypot(x-SCREW_ORIGIN.x,z-SCREW_ORIGIN.z)>140||inWater(x,z))continue;
+    if(isSolid(Math.floor(x),1,Math.floor(z))||isSolid(Math.floor(x),2,Math.floor(z)))continue;
+    if(screwItems.some(s=>Math.hypot(s.x-x,s.z-z)<7))continue;
+    screwItems.push({id:screwItems.length,x,z,collected:false});
+  }
+  updateScrewInventory();
+}
+function updateScrewInventory(){
+  $('screwCounter').textContent=screwCount+' Schrauben · '+screwsFound+'/'+SCREW_TOTAL+' gefunden';
+  const inventory=$('inventoryItems');inventory.replaceChildren();
+  const foundParts=sparePartItems.filter(p=>p.collected);
+  if(screwCount===0&&foundParts.length===0){const empty=document.createElement('span');empty.className='emptyInventory';empty.textContent='Noch leer – erkunde die Welt!';inventory.appendChild(empty);return}
+  if(screwCount>0){const slot=document.createElement('span');slot.className='screwSlot';slot.textContent='🔩 Schraube × '+screwCount;inventory.appendChild(slot)}
+  for(const p of foundParts){const slot=document.createElement('span');slot.className='screwSlot';slot.textContent=p.emoji+' '+p.name;inventory.appendChild(slot)}
+}
+function checkScrewPickup(){
+  for(const item of screwItems){
+    if(item.collected)continue;
+    if(Math.hypot(player.x-item.x,player.z-item.z)<1.55 && player.y>-1 && player.y<4){
+      item.collected=true;screwCount++;screwsFound++;updateScrewInventory();
+      sound('build');burst(item.x,1.4,item.z,'build',14);
+      notice('🔩 Schraube gefunden! Inventar: '+screwCount);
+      questProgress();
+      if(screwsFound===SCREW_TOTAL)notice('🏆 Alle 36 Schrauben gefunden!');
+    }
+  }
+}
+function drawScrews(){
+  const a=[];
+  for(const item of screwItems){
+    if(item.collected||Math.hypot(item.x-player.x,item.z-player.z)>90)continue;
+    const y=1.28+Math.sin(elapsed*2.8+item.id)*.14;
+    const spin=elapsed*.9+item.id*.7;
+    // Metal screw with short threaded shaft, thick head and dark cross groove.
+    transformCube(a,item.x,y,item.z,.19,.72,.19,19,spin);
+    for(let t=0;t<4;t++)transformCube(a,item.x,y+.09+t*.15,item.z,.30,.055,.30,19,spin+t*.10);
+    transformCube(a,item.x,y+.7,item.z,.52,.19,.52,19,spin);
+    transformCube(a,item.x,y+.806,item.z,.35,.025,.085,20,spin);
+    transformCube(a,item.x,y+.806,item.z,.085,.025,.35,20,spin);
+  }
+  const arr=new Float32Array(a);gl.bindBuffer(gl.ARRAY_BUFFER,screwBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW);screwVertices=arr.length/10;
+}
+// Eight repair-specific spare parts. Each is collected separately from screws.
+const sparePartSpecs=[
+ {role:'toy',name:'Spielzeugbatterie',emoji:'🔋',x:10.5,z:29.5},
+ {role:'vacuum',name:'Saugroboter-Akku',emoji:'🔋',x:39.5,z:27.5},
+ {role:'drone',name:'Drohnenmotor',emoji:'⚙️',x:54.5,z:42.5},
+ {role:'radio',name:'Radioantenne',emoji:'📡',x:68.5,z:43.5},
+ {role:'computer',name:'Computerkabel',emoji:'🔌',x:82.5,z:62.5},
+ {role:'bicycle',name:'Fahrradkette',emoji:'⛓️',x:101.5,z:82.5},
+ {role:'lamp',name:'Ersatzbirne',emoji:'💡',x:119.5,z:49.5},
+ {role:'console',name:'Konsolen-Akku',emoji:'🔋',x:138.5,z:105.5}
+];
+// Ein Ersatzteil erscheint erst nach Annahme der zugehörigen NPC-Quest.
+const acceptedRepairQuests=new Set();
+function repairQuestActive(role){return acceptedRepairQuests.has(role)}
+let sparePartItems=[];
+const spareBuffer=gl.createBuffer();let spareVertices=0;
+function makeSpareParts(){
+ sparePartItems=sparePartSpecs.map((p,i)=>{
+  let x=p.x,z=p.z;
+  // Avoid walls, water and saved obstacles by finding a nearby accessible clearing.
+  for(let trial=0;trial<250;trial++){
+   const xx=p.x+Math.round(Math.cos(trial*2.39996)*(.9+trial*.13));
+   const zz=p.z+Math.round(Math.sin(trial*2.39996)*(.9+trial*.13));
+   if(!inWater(xx,zz)&&insidePlayArea(xx,zz)&&!isSolid(Math.floor(xx),1,Math.floor(zz))&&!isSolid(Math.floor(xx),2,Math.floor(zz))){x=xx;z=zz;break}
+  }
+  return {...p,x,z,id:i,collected:false};
+ });
+ updateScrewInventory();
+}
+function partOwned(role){return sparePartItems.some(p=>p.role===role&&p.collected)}
+function checkSparePickup(){
+ for(const item of sparePartItems){
+  if(!repairQuestActive(item.role)||item.collected||repairDone[item.role]||Math.hypot(player.x-item.x,player.z-item.z)>1.65||player.y<-.7||player.y>4.5)continue;
+  item.collected=true;
+  sound('build');burst(item.x,1.3,item.z,'build',18);
+  updateScrewInventory();notice(item.emoji+' '+item.name+' gefunden!');
+ }
+}
+// Eigene erkennbare 3D-Modelle statt identischer Ersatzteil-Kisten.
+function spareCuboid(out,p,xx,yy,zz,w,h,d,color,spin){
+ const c=Math.cos(spin),si=Math.sin(spin);
+ transformCube(out,p.x+xx*c+zz*si,yy,p.z+zz*c-xx*si,w,h,d,color,spin);
+}
+function spareShape(out,p,y,spin){
+ const cube=(xx,dy,zz,w,h,d,col)=>spareCuboid(out,p,xx,y+dy,zz,w,h,d,col,spin);
+ const loop=(radius,segments,col,level=0,thick=.10)=>{
+  for(let i=0;i<segments;i++){
+   const t=i*Math.PI*2/segments,t2=(i+1)*Math.PI*2/segments;
+   const x=(Math.cos(t)+Math.cos(t2))*radius/2,z=(Math.sin(t)+Math.sin(t2))*radius/2;
+   cube(x,level,z,thick,.12,Math.hypot(Math.cos(t2)-Math.cos(t),Math.sin(t2)-Math.sin(t))*radius+.04,col);
+  }
+ };
+ // A glowing floating support is common, but every item has its own outline.
+ cube(0,-.24,0,.70,.08,.70,19);
+ switch(p.role){
+ case 'toy': // Slim AA battery: metallic terminals and colored sleeve.
+   cube(0,-.05,0,.30,.15,.75,9);
+   cube(0,-.05,-.38,.29,.16,.09,19);
+   cube(0,-.05,.39,.18,.17,.08,8);
+   cube(0,.035,.05,.22,.025,.27,8);
+   break;
+ case 'vacuum': // Flat wide removable power pack and connector pins.
+   cube(0,-.02,0,.85,.25,.48,14);
+   cube(0,.12,0,.68,.045,.36,7);
+   cube(-.26,.025,-.27,.12,.08,.14,19);
+   cube(.26,.025,-.27,.12,.08,.14,19);
+   cube(0,.16,.04,.30,.018,.16,9);
+   break;
+ case 'drone': // Brushless motor with shaft and propeller blades.
+   cube(0,-.02,0,.44,.30,.44,18);
+   cube(0,.20,0,.17,.25,.17,19);
+   cube(0,.35,0,.91,.045,.13,8);
+   cube(0,.35,0,.13,.045,.91,8);
+   cube(0,.38,0,.23,.06,.23,19);
+   break;
+ case 'radio': // Long aerial with separated telescopic sections.
+   cube(0,-.06,0,.45,.18,.37,14);
+   cube(0,.18,0,.13,.45,.13,19);
+   cube(0,.47,0,.085,.38,.085,8);
+   cube(0,.74,0,.055,.20,.055,19);
+   cube(0,.85,0,.13,.075,.13,9);
+   break;
+ case 'computer': // Flexible-looking cable with two distinct plugs.
+   cube(-.30,-.04,.02,.22,.20,.18,14);
+   cube(.30,-.04,.02,.22,.20,.18,14);
+   cube(-.38,.02,.02,.16,.10,.10,19);
+   cube(.38,.02,.02,.16,.10,.10,19);
+   for(let i=0;i<8;i++){
+    const t=i/7;
+    cube(-.24+t*.48,-.10+Math.sin(t*Math.PI)*.20,.04,.11,.08,.10,9);
+   }
+   break;
+ case 'bicycle': // Oval loop with chain links and sprockets.
+   loop(.35,12,19,0,.13);
+   for(let i=0;i<8;i++){
+    const t=i*Math.PI/4;
+    cube(Math.cos(t)*.32,.08,Math.sin(t)*.32,.11,.05,.07,14);
+   }
+   cube(0,.03,0,.28,.14,.28,18);
+   break;
+ case 'lamp': // Bulb shape, filament and metallic threaded base.
+   cube(0,-.10,0,.25,.26,.25,19);
+   for(let i=0;i<3;i++)cube(0,-.20+i*.075,0,.31,.035,.31,18);
+   cube(0,.12,0,.48,.30,.48,8);
+   cube(0,.29,0,.35,.15,.35,8);
+   cube(0,.05,.25,.08,.10,.04,10);
+   break;
+ case 'console': // Thin cartridge-like battery with golden contacts.
+   cube(0,-.035,0,.73,.23,.43,14);
+   cube(0,.10,0,.57,.03,.29,9);
+   for(const x of [-.25,-.13,0,.13,.25])cube(x,-.025,-.25,.075,.05,.10,19);
+   cube(0,.145,.05,.27,.025,.11,8);
+   break;
+ }
+}
+function drawSpareParts(){
+ const a=[];
+ for(const p of sparePartItems){
+  if(!repairQuestActive(p.role)||p.collected||repairDone[p.role]||Math.hypot(p.x-player.x,p.z-player.z)>85)continue;
+  const y=1.36+Math.sin(elapsed*2.1+p.id)*.13,rot=elapsed*.48+p.id*.6;
+  spareShape(a,p,y,rot);
+ }
+ const vertices=new Float32Array(a);gl.bindBuffer(gl.ARRAY_BUFFER,spareBuffer);
+ gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.DYNAMIC_DRAW);spareVertices=vertices.length/10;
+}
+// Endlose, prozedural erzeugte Wälder: kein Speichern oder Weltlimit nötig.
+// Die Baum-Positionen sind deterministisch, auch nach einem Neustart.
+const treeBuffer=gl.createBuffer();
+let treeCount=0,treeChunkX=Infinity,treeChunkZ=Infinity;
+const TREE_GRID=9;
+function treeSpec(gx,gz){
+  const seed=gx*617.31+gz*1423.77;
+  if(random(seed)>.63)return null;
+  const x=gx*TREE_GRID+2+Math.floor(random(seed+13)*5);
+  const z=gz*TREE_GRID+2+Math.floor(random(seed+29)*5);
+  // Die ursprüngliche Stadt und ihre Baubäume bleiben unangetastet.
+  if(x>=-3&&x<75&&z>=-3&&z<75)return null;
+  if(waterDist(x+.5,z+.5)<1.32)return null;
+  return {x,z,seed,height:3+Math.floor(random(seed+71)*3)};
+}
+// Decorative sand rim and transparent animated water, built only once.
+let lakeBuffer=gl.createBuffer(),lakeCount=0,shoreBuffer=gl.createBuffer(),shoreCount=0;
+function makeLake(){
+ const water=[],shore=[];
+ function vertex(a,x,y,z,color,mat){a.push(x,y,z,0,1,0,...color,mat)}
+ function tri(a,p1,p2,p3,color,mat){vertex(a,...p1,color,mat);vertex(a,...p2,color,mat);vertex(a,...p3,color,mat)}
+ const N=90,center=[LAKE.x,LAKE.z],waterCol=[.15,.54,.67],sand=[.69,.58,.36];
+ for(let k=0;k<N;k++){
+  const a=k*Math.PI*2/N,b=(k+1)*Math.PI*2/N;
+  const point=(r,t,y)=>[center[0]+Math.cos(t)*LAKE.rx*r,y,center[1]+Math.sin(t)*LAKE.rz*r];
+  // Beach ring around the outside; end under grassy terrain at radius 1.19
+  const pi=point(.96,a,1.016),pj=point(.96,b,1.016),po=point(1.20,a,1.018),pq=point(1.20,b,1.018);
+  tri(shore,pi,po,pq,sand,2);tri(shore,pi,pq,pj,sand,2);
+  // Shallow center (visual water), finer angular triangles for nice shoreline.
+  for(let j=0;j<7;j++){
+    const r0=j/7,r1=(j+1)/7;
+    const p0=point(r0,a,LAKE.waterY),p1=point(r0,b,LAKE.waterY),p2=point(r1,a,LAKE.waterY),p3=point(r1,b,LAKE.waterY);
+    tri(water,p0,p2,p3,waterCol,22);tri(water,p0,p3,p1,waterCol,22);
+  }
+ }
+ gl.bindBuffer(gl.ARRAY_BUFFER,lakeBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(water),gl.STATIC_DRAW);lakeCount=water.length/10;
+ gl.bindBuffer(gl.ARRAY_BUFFER,shoreBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(shore),gl.STATIC_DRAW);shoreCount=shore.length/10;
+}
+makeLake();
+// Small separate diamond-shaped leaves: 6 vertices per leaf, with different orientations.
+// Leaf vertices are shaded and animated entirely on the GPU (material 21).
+function addIndividualLeaf(a,x,y,z,seed,conifer){
+ const angle=random(seed+10)*Math.PI*2;
+ const width=(conifer?.19:.25)+random(seed+11)*(conifer?.22:.30);
+ const height=(conifer?.27:.34)+random(seed+12)*(conifer?.35:.43);
+ const tilt=(random(seed+13)-.5)*.8;
+ const dx=Math.cos(angle)*width,dz=Math.sin(angle)*width;
+ const bottom=[x-Math.sin(angle)*tilt*.5,y-height*.52,z+Math.cos(angle)*tilt*.5];
+ const top=[x+Math.sin(angle)*tilt*.5,y+height*.52,z-Math.cos(angle)*tilt*.5];
+ const left=[x-dx,y,z-dz],right=[x+dx,y,z+dz];
+ const colors=[[.22,.53,.20],[.34,.66,.27],[.18,.43,.20],[.45,.71,.30],[.39,.62,.23]];
+ const base=colors[Math.floor(random(seed+23)*colors.length)];
+ const shade=.82+random(seed+26)*.3;
+ const c=base.map(v=>v*shade);
+ const normal=[Math.sin(angle),.55,Math.cos(angle)];
+ for(const v of [top,left,bottom,top,bottom,right])a.push(...v,...normal,...c,21);
+}
+function refreshTrees(){
+  const chunkX=Math.floor(player.x/16),chunkZ=Math.floor(player.z/16);
+  if(chunkX===treeChunkX&&chunkZ===treeChunkZ&&!dirty)return;
+  treeChunkX=chunkX;treeChunkZ=chunkZ;
+  const radius=W<650?49:72;
+  const a=[];
+  const gx0=Math.floor((player.x-radius)/TREE_GRID),gx1=Math.ceil((player.x+radius)/TREE_GRID);
+  const gz0=Math.floor((player.z-radius)/TREE_GRID),gz1=Math.ceil((player.z+radius)/TREE_GRID);
+  for(let gx=gx0;gx<=gx1;gx++)for(let gz=gz0;gz<=gz1;gz++){
+    const t=treeSpec(gx,gz);if(!t)continue;
+    if(Math.hypot(t.x-player.x,t.z-player.z)>radius)continue;
+    if(get(t.x,1,t.z)!==undefined||get(t.x,2,t.z)!==undefined)continue;
+    const h=t.height, conifer=random(t.seed+44)>.48;
+    // Holzstamm; Laub und Nadelbäume, mehrere unterschiedlich große Kronen.
+    // Low-cost oval contact shadow; offset opposite the sunlight.
+    const shx=t.x+.9,shz=t.z+.75;
+    transformCube(a,shx,1.0005,shz,3.8,.008,2.65,17);
+    // Trunk with a visible thick base and irregular branch segments.
+    transformCube(a,t.x+.5,1,t.z+.5,.48,h,.48,3);
+    transformCube(a,t.x+.5,1+h*.35,t.z+.5,.70,.20,.63,3);
+    const dark=random(t.seed+76)>.47;
+    const leaf=dark?15:16;
+    if(conifer){
+      transformCube(a,t.x+.5,1+h*.52,t.z+.5,2.5,1.1,2.4,15);
+      transformCube(a,t.x+.5,1+h*.78,t.z+.5,2.0,1.0,2.0,6);
+      transformCube(a,t.x+.5,1+h*1.02,t.z+.5,1.55,.9,1.55,15);
+      transformCube(a,t.x+.5,1+h*1.22,t.z+.5,.85,.75,.9,leaf);
+    }else{
+      transformCube(a,t.x+.5,1+h*.67,t.z+.5,2.8,1.30,2.7,leaf);
+      transformCube(a,t.x-.45,1+h*.90,t.z+.35,1.8,1.35,1.70,6);
+      transformCube(a,t.x+.98,1+h*.85,t.z+.7,1.65,1.25,1.65,leaf);
+      transformCube(a,t.x+.56,1+h*1.15,t.z+.47,1.95,1.25,2.0,16);
+      transformCube(a,t.x+.4,1+h*.84,t.z-.45,1.5,.9,1.3,leaf);
+    }
+    // Distinct leaves on the exterior of every natural tree canopy.
+    // The shapes remain separated and move in a soft breeze in the vertex shader.
+    const leafCount=conifer?36:54;
+    for(let i=0;i<leafCount;i++){
+      const seed=t.seed*1.83+i*171.37;
+      const angle=random(seed+1)*Math.PI*2;
+      const v=random(seed+2);
+      let rad,leafY;
+      if(conifer){
+        leafY=1+h*(.51+v*.85);
+        rad=(2.0*(1-v)+.23)*( .83+random(seed+4)*.36 );
+      }else{
+        leafY=1+h*(.67+v*.57);
+        rad=(1.68+random(seed+5)*1.02)*Math.sqrt(Math.max(.12,1-(v-.48)*(v-.48)*1.8));
+      }
+      const leafX=t.x+.5+Math.cos(angle)*rad;
+      const leafZ=t.z+.5+Math.sin(angle)*rad;
+      addIndividualLeaf(a,leafX,leafY,leafZ,seed,conifer);
+    }
+    if(random(t.seed+88)>.60){
+      transformCube(a,t.x+2.25,1.01,t.z+1.5,.48,.35,.37,18,random(t.seed+20));
+      transformCube(a,t.x-1.6,1.01,t.z+.6,.3,.22,.35,18);
+    }
+  }
+  const verts=new Float32Array(a);gl.bindBuffer(gl.ARRAY_BUFFER,treeBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER,verts,gl.DYNAMIC_DRAW);treeCount=verts.length/10;
+}
+// Sound effects are synthesized locally with Web Audio: no audio downloads required.
+let audio=null,soundOn=true,footTimer=0,ambienceTimer=8,fxParticles=[],previousY=1,previousGrounded=true;
+const fxCanvas=$('fx'),fx=fxCanvas.getContext('2d');
+function fxResize(){fxCanvas.width=Math.max(1,Math.floor(innerWidth*Math.min(devicePixelRatio||1,1.4)));fxCanvas.height=Math.max(1,Math.floor(innerHeight*Math.min(devicePixelRatio||1,1.4)));fxCanvas.style.width=innerWidth+'px';fxCanvas.style.height=innerHeight+'px';fx.setTransform(fxCanvas.width/innerWidth,0,0,fxCanvas.height/innerHeight,0,0)}
+addEventListener('resize',fxResize);fxResize();
+function initAudio(){if(!soundOn)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch(err){soundOn=false;updateSoundButton()}}
+function updateSoundButton(){$('soundBtn').textContent=soundOn?'🔊 Ton an':'🔇 Ton aus'}
+$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;updateSoundButton();if(soundOn)initAudio()});
+function sound(type){if(!audio||!soundOn||!playing)return;
+ try{const t=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();let f=230,d=.08,v=.055,wave='sine',end=f*.65;
+ switch(type){case 'step': f=110+Math.random()*26;end=78;d=.055;v=.022;wave='triangle';break;
+ case 'jump':f=250;end=510;d=.16;v=.075;wave='sine';break;
+ case 'land':f=140;end=65;d=.115;v=.055;wave='triangle';break;
+ case 'splash':f=430;end=95;d=.24;v=.07;wave='triangle';break;
+ case 'swim':f=300;end=165;d=.14;v=.038;wave='sine';break;
+ case 'build':f=440;end=660;d=.14;v=.055;wave='triangle';break;
+ case 'break':f=175;end=60;d=.16;v=.065;wave='sawtooth';break;
+ case 'fly':f=240;end=640;d=.3;v=.060;wave='sine';break;
+ case 'ambient':f=1100;end=1520;d=.36;v=.009;wave='sine';break;
+ }
+ osc.type=wave;osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(Math.max(20,end),t+d);
+ gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(v,t+.012);gain.gain.exponentialRampToValueAtTime(.0001,t+d);osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+d+.03);
+ }catch(err){}
+}
+function burst(x,y,z,kind,n=9){
+ const palettes={dust:['#dfc99b','#b8a47e','#eee3c5'],water:['#b8ecfc','#ffffff','#65b7e5'],build:['#ffdf8a','#a7d8f6','#ffffff'],break:['#e69e70','#b3ac9c','#d4e4e6']};
+ for(let i=0;i<n;i++){const angle=i*2.399+Math.random()*.6,speed=.7+Math.random()*1.8;
+ fxParticles.push({x,y,z,vx:Math.cos(angle)*speed,vy:1.2+Math.random()*1.9,vz:Math.sin(angle)*speed,ttl:.55+Math.random()*.35,life:0,r:1.8+Math.random()*3,color:palettes[kind][i%3],kind});}
+ if(fxParticles.length>110)fxParticles.splice(0,fxParticles.length-110);
+}
+function projectFX(p){const v=[p.x-cam.eye[0],p.y-cam.eye[1],p.z-cam.eye[2]],f=dot(v,cam.forward);if(f<=.1)return null;const ratio=Math.tan(Math.PI/6),xx=dot(v,cam.right)/(f*ratio*(W/H)),yy=dot(v,cam.up)/(f*ratio);return{x:W*(.5+xx*.5),y:H*(.5-yy*.5),scale:Math.min(3,8/f)}}
+function updateFX(dt){
+ for(const p of fxParticles){p.life+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vy-=5.4*dt;p.vx*=Math.max(0,1-dt*1.6);p.vz*=Math.max(0,1-dt*1.6)}fxParticles=fxParticles.filter(p=>p.life<p.ttl);
+}
+function renderFX(){fx.clearRect(0,0,W,H);for(const p of fxParticles){const q=projectFX(p);if(!q)continue;const a=Math.max(0,1-p.life/p.ttl);fx.globalAlpha=a*.78;fx.fillStyle=p.color;fx.beginPath();fx.arc(q.x,q.y,Math.max(.7,p.r*q.scale),0,Math.PI*2);fx.fill()}fx.globalAlpha=1}
+function makeChar(){
+ const a=[],p=player,actualSpeed=Math.hypot(p.vx,p.vz),
+ moving=Math.min(1,actualSpeed/3.2),
+ phase=elapsed*(swimming?7.2:11.5),
+ swing=Math.sin(phase)*moving,
+ liftL=Math.max(0,Math.sin(phase))*moving*.13,
+ liftR=Math.max(0,-Math.sin(phase))*moving*.13,
+ bob=swimming?Math.sin(elapsed*5)*.13:fly?Math.sin(elapsed*5)*.09:!p.grounded?0:Math.abs(Math.sin(phase))*moving*.055,
+ theta=p.face,scale=giant?1.8:1;
+ const toWorld=(dx,dz)=>[p.x+dx*Math.cos(theta)+dz*Math.sin(theta),p.z+dz*Math.cos(theta)-dx*Math.sin(theta)];
+ function part(dx,y,dz,sx,sy,sz,id){const [x,z]=toWorld(dx*scale,dz*scale);transformCube(a,x,p.y+(y+bob)*scale,z,sx*scale,sy*scale,sz*scale,id,theta)}
+ // White sneakers and animated black legs. Left/right steps alternate.
+ part(-.23,-.025+liftL+(swimming?Math.max(0,Math.sin(elapsed*6))*.13:0),-.09+swing*.19,.45,.18,.59,8);
+ part(.23,-.025+liftR+(swimming?Math.max(0,-Math.sin(elapsed*6))*.13:0),-.09-swing*.19,.45,.18,.59,8);
+ part(-.23,.115+liftL*.6,swing*.16,.37,.73,.43,14);
+ part(.23,.115+liftR*.6,-swing*.16,.37,.73,.43,14);
+ // Orange torso follows the walking rhythm.
+ part(0,.86,0,1.03,.99,.65,11);
+ part(0,.85,.334,.68,.11,.04,12);
+ // Arms visibly swing opposite to the legs; flight pose has raised arms.
+ const armY=swimming?Math.sin(elapsed*7)*.23:fly?.22:!p.grounded?.25:0,armSwing=swimming?Math.cos(elapsed*6.2)*.33:fly?Math.sin(elapsed*6)*.1:!p.grounded?.16:swing*.29;
+ part(-.71,1.08+armY,armSwing,.32,.71,.43,11);
+ part(.71,1.08+armY,-armSwing,.32,.71,.43,11);
+ part(-.71,.89+armY,armSwing,.34,.2,.44,11);
+ part(.71,.89+armY,-armSwing,.34,.2,.44,11);
+ // White head and face.
+ part(0,1.88,0,.78,.78,.77,8);
+ part(0,2.52,-.04,.91,.23,.90,8);
+ part(-.40,2.16,-.02,.16,.50,.77,8);
+ part(.40,2.16,-.02,.16,.50,.77,8);
+ part(-.19,2.20,.403,.085,.11,.04,13);
+ part(.19,2.20,.403,.085,.11,.04,13);
+ part(0,2.07,.407,.24,.055,.04,13);
+ const arr=new Float32Array(a);gl.bindBuffer(gl.ARRAY_BUFFER,characterBuffer);
+ gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW);charCount=arr.length/10;
+}
+// Friendly ambient NPCs. They only wander: no combat, interaction or network features.
+const npcBuffer=gl.createBuffer();let npcCount=0;
+const npcs=[
+ {x:18.5,z:22.5,shirt:1,phase:.2},
+ {x:27.5,z:24.5,shirt:4,phase:1.6},
+ {x:30.5,z:16.5,shirt:5,phase:3.1},
+ {x:16.5,z:14.5,shirt:6,phase:4.7},
+ {x:23.5,z:31.5,shirt:7,phase:2.4},
+ {x:34.5,z:29.5,shirt:9,phase:5.5},
+ {x:13.5,z:27.5,shirt:3,phase:4.0}
+ ,{x:17.5,z:9.5,shirt:1,phase:0,stationary:true,role:'toy',name:'Toni'}
+ ,{x:33.5,z:17.5,shirt:4,phase:0,stationary:true,role:'vacuum',name:'Lina'}
+ ,{x:46.5,z:33.5,shirt:7,phase:0,stationary:true,role:'drone',name:'Ben'}
+ ,{x:59.5,z:33.5,shirt:9,phase:0,stationary:true,role:'radio',name:'Nele'}
+ ,{x:74.5,z:52.5,shirt:4,phase:0,stationary:true,role:'computer',name:'Alex'}
+ ,{x:89.5,z:73.5,shirt:6,phase:0,stationary:true,role:'bicycle',name:'Mia'}
+ ,{x:114.5,z:60.5,shirt:7,phase:0,stationary:true,role:'lamp',name:'Leo'}
+ ,{x:128.5,z:95.5,shirt:1,phase:0,stationary:true,role:'console',name:'Zoe'}
+].map((n,i)=>({...n,homeX:n.x,homeZ:n.z,angle:n.stationary?0:i*2.39,pace:n.stationary?0:.5+(i%3)*.12,walk:0,turn:2+i*.47}));
+// Peaceful adventure: no enemies or combat, just NPCs, exploration and collecting.
+let diveHeld=false,npcGreetingTimer=4,xp=0,questStage=0,questLake=false,dialogNPC=null;
+const repairJobs={
+ toy:{name:'Spielzeugauto',emoji:'🧸',cost:2,owner:'Toni',screwCount:4,extras:[{x:400,y:110,label:'Batterie einsetzen',emoji:'🔋'},{x:400,y:236,label:'Hupe testen',emoji:'🔔'}]},
+ vacuum:{name:'Staubsaugerroboter',emoji:'🤖',cost:3,owner:'Lina',screwCount:5,extras:[{x:400,y:274,label:'Akku einsetzen',emoji:'🔋'},{x:400,y:84,label:'Power drücken',emoji:'⏻'}]},
+ drone:{name:'Drohne',emoji:'🚁',cost:2,owner:'Ben',screwCount:4,extras:[{x:400,y:237,label:'Akku anschließen',emoji:'🔌'},{x:400,y:148,label:'Rotor testen',emoji:'🌀'}]},
+ radio:{name:'Radio',emoji:'📻',cost:3,owner:'Nele',screwCount:5,extras:[{x:129,y:4,label:'Antenne richten',emoji:'📡'},{x:124,y:42,label:'Senderknopf testen',emoji:'🎵'}]},
+ computer:{name:'Computer',emoji:'💻',cost:4,owner:'Alex',screwCount:6,extras:[{x:401,y:310,label:'Kabel verbinden',emoji:'🔌'},{x:402,y:237,label:'Monitor einschalten',emoji:'🖥️'}]},
+ bicycle:{name:'Fahrrad',emoji:'🚲',cost:3,owner:'Mia',screwCount:5,extras:[{x:514,y:159,label:'Lenker ausrichten',emoji:'↕️'},{x:290,y:313,label:'Kette prüfen',emoji:'⛓️'}]},
+ lamp:{name:'Schreibtischlampe',emoji:'💡',cost:2,owner:'Leo',screwCount:4,extras:[{x:400,y:129,label:'Birne einsetzen',emoji:'💡'},{x:400,y:337,label:'Schalter testen',emoji:'⏻'}]},
+ console:{name:'Spielkonsole',emoji:'🎮',cost:4,owner:'Zoe',screwCount:6,extras:[{x:265,y:233,label:'Akku einsetzen',emoji:'🔋'},{x:535,y:233,label:'Taste testen',emoji:'🕹️'}]}
+};
+const repairDone={toy:false,vacuum:false,drone:false,radio:false,computer:false,bicycle:false,lamp:false,console:false};
+// Manual repair is a focused mini-game. Inventory is charged only on successful completion.
+let repairSession=null,repairPointer=null,repairLastAngle=0,repairFreshPointer=false,repairDrag=null;
+const repairCanvas=$('repairCanvas'),repairCtx=repairCanvas.getContext('2d');
+function repairLayout(){
+ const count=repairSession?.screwTarget||4;
+ if(count<=4)return [[250,150],[550,150],[250,330],[550,330]].slice(0,count);
+ if(count===5)return [[248,145],[552,145],[186,300],[614,300],[400,348]];
+ return [[224,132],[400,108],[576,132],[224,322],[400,356],[576,322]];
+}
+function startManualRepair(role){
+ if(repairDone[role]){notice('✅ Bereits repariert!');return}
+ if(!repairQuestActive(role)){notice('📋 Erst die Quest beim NPC annehmen!');return}
+ const job=repairJobs[role], cost=job.cost;
+ if(screwCount<cost){notice('🔩 Nicht genug Schrauben!');return}
+ if(!partOwned(role)){notice('🧩 Erst das passende Ersatzteil draußen finden!');return}
+ repairSession={role,cost,screwTarget:job.screwCount||Math.max(cost,4),screwProgress:Array(job.screwCount||Math.max(cost,4)).fill(0),screwInserted:Array(job.screwCount||Math.max(cost,4)).fill(false),extrasDone:Array((job.extras||[]).length).fill(false),selected:-1,mode:'screws'};
+ repairPointer=null;repairDrag=null;
+ $('repairTitle').textContent=job.emoji+' '+job.name+' reparieren';
+ $('repairSubtitle').textContent='Schrauben seitlich greifen, einsetzen und erst dann festdrehen.';
+ $('repairOverlay').classList.add('open');$('repairOverlay').setAttribute('aria-hidden','false');
+ $('repairInstruction').textContent='Ziehe eine Schraube aus der linken Ablage in die passende Öffnung.';
+ renderRepair();$('repairClose').focus();
+}
+function stopManualRepair(){
+ repairSession=null;repairPointer=null;repairDrag=null;
+ $('repairOverlay').classList.remove('open');$('repairOverlay').setAttribute('aria-hidden','true');
+}
+$('repairClose').addEventListener('click',()=>stopManualRepair());
+function repairPoint(e){const r=repairCanvas.getBoundingClientRect();return {x:(e.clientX-r.left)*repairCanvas.width/r.width,y:(e.clientY-r.top)*repairCanvas.height/r.height}}
+function repairScrewIndex(pt){if(!repairSession)return -1;let nearest=-1,dist=56;
+ const positions=repairLayout();for(let i=0;i<positions.length;i++){
+  if(!repairSession.screwInserted[i]||repairSession.screwProgress[i]>=1)continue;
+  const [x,y]=positions[i];const d=Math.hypot(pt.x-x,pt.y-y);
+  if(d<dist){dist=d;nearest=i}
+ }return nearest}
+function repairSupplyPosition(i){return [83,112+i*46]}
+function repairSupplyIndex(pt){
+ if(!repairSession||repairSession.mode!=='screws')return -1;
+ let best=-1,dist=35;
+ for(let i=0;i<repairSession.screwTarget;i++){
+  if(repairSession.screwInserted[i])continue;
+  const [x,y]=repairSupplyPosition(i),d=Math.hypot(pt.x-x,pt.y-y);
+  if(d<dist){dist=d;best=i}
+ }
+ return best;
+}
+function repairExtraIndex(pt){
+ if(!repairSession)return -1;
+ const extras=repairJobs[repairSession.role].extras||[];let nearest=-1,dist=42;
+ for(let i=0;i<extras.length;i++){
+  if(repairSession.extrasDone[i])continue;
+  const ex=extras[i],d=Math.hypot(pt.x-ex.x,pt.y-ex.y);
+  if(d<dist){dist=d;nearest=i}
+ }
+ return nearest;
+}
+function goToRepairExtras(){
+ if(!repairSession)return;
+ repairSession.mode='extras';repairSession.selected=-1;repairPointer=null;
+ sound('jump');renderRepair();
+}
+repairCanvas.addEventListener('pointerdown',e=>{
+ if(!repairSession)return;e.preventDefault();const p=repairPoint(e);
+ if(repairSession.mode==='extras'){
+   const extraIndex=repairExtraIndex(p);
+   if(extraIndex<0){renderRepair();return}
+   repairSession.extrasDone[extraIndex]=true;sound('build');burst(player.x,player.y+1.2,player.z,'build',8);
+   if(repairSession.extrasDone.every(Boolean)){finishManualRepair();return}
+   renderRepair();return;
+ }
+ // Phase one: take an unused screw from the left-hand tray and drag it to its matching hole.
+ const supply=repairSupplyIndex(p);
+ if(supply>=0){
+   repairDrag={index:supply,x:p.x,y:p.y};repairPointer=e.pointerId;
+   repairCanvas.setPointerCapture(e.pointerId);renderRepair();return;
+ }
+ // Phase two: once inserted, rotate a screw clockwise until tight.
+ const index=repairScrewIndex(p);
+ if(index<0){repairSession.selected=-1;renderRepair();return}
+ repairSession.selected=index;repairPointer=e.pointerId;
+ const [x,y]=repairLayout()[index];repairLastAngle=Math.atan2(p.y-y,p.x-x);
+ repairFreshPointer=true;repairCanvas.setPointerCapture(e.pointerId);renderRepair();
+});
+repairCanvas.addEventListener('pointermove',e=>{
+ if(!repairSession||repairSession.mode!=='screws'||repairPointer!==e.pointerId)return;
+ e.preventDefault();const p=repairPoint(e);
+ if(repairDrag){repairDrag.x=p.x;repairDrag.y=p.y;renderRepair();return}
+ if(repairSession.selected<0)return;
+ const i=repairSession.selected,[x,y]=repairLayout()[i];
+ const angle=Math.atan2(p.y-y,p.x-x);let delta=angle-repairLastAngle;
+ if(delta>Math.PI)delta-=2*Math.PI;if(delta< -Math.PI)delta+=2*Math.PI;
+ repairLastAngle=angle;
+ if(delta>.005&&delta<1.1){
+  repairSession.screwProgress[i]=Math.min(1,repairSession.screwProgress[i]+delta/(Math.PI*2*1.25));
+  if(repairSession.screwProgress[i]===1){sound('build');repairSession.selected=-1;repairPointer=null;
+   if(repairSession.screwProgress.every(x=>x>=1)){goToRepairExtras();return}
+  }
+  renderRepair();
+ }
+});
+function stopRepairPointer(e){
+ if(repairPointer!==e.pointerId)return;
+ if(repairSession&&repairDrag){
+  const [x,y]=repairLayout()[repairDrag.index],p=repairPoint(e);
+  if(Math.hypot(p.x-x,p.y-y)<65){
+   repairSession.screwInserted[repairDrag.index]=true;sound('build');
+  }
+ }
+ repairPointer=null;repairDrag=null;
+ if(repairSession){repairSession.selected=-1;renderRepair()}
+}
+repairCanvas.addEventListener('pointerup',stopRepairPointer);
+repairCanvas.addEventListener('pointercancel',stopRepairPointer);
+repairCanvas.addEventListener('lostpointercapture',stopRepairPointer);
+function finishManualRepair(){
+ if(!repairSession)return;
+ const {role,cost}=repairSession;
+ if(screwCount<cost||!partOwned(role)){stopManualRepair();notice('Schrauben oder Ersatzteil fehlen!');return}
+ screwCount-=cost;const earnedCoins=awardRepairCoins(role);const used=sparePartItems.find(p=>p.role===role);if(used)used.collected=false;repairDone[role]=true;updateScrewInventory();sound('build');
+ const n=npcs.find(n=>n.role===role);if(n)burst(n.x,2,n.z,'build',22);
+ stopManualRepair();
+ notice(repairJobs[role].emoji+' Reparatur geschafft!'+(!moneyMode?' · Quest abgeschlossen':earnedCoins?' +'+earnedCoins+' Münzen':' (Belohnung bereits erhalten)'));
+ questProgress();
+}
+function repairRoundRect(x,y,w,h,r,fill,stroke){const c=repairCtx;c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.lineWidth=3;c.strokeStyle=stroke;c.stroke()}}
+function renderRepair(){
+ const s=repairSession;if(!s)return;const c=repairCtx,w=repairCanvas.width,h=repairCanvas.height;
+ const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#274758');bg.addColorStop(.6,'#162a3d');bg.addColorStop(1,'#0e2032');c.fillStyle=bg;c.fillRect(0,0,w,h);
+ repairRoundRect(35,36,730,396,24,'#6d8290','#d3e0df');
+ repairRoundRect(53,54,694,360,20,'#253d4b','#8da9b2');
+ c.strokeStyle='rgba(185,221,233,.1)';c.lineWidth=1;
+ for(let x=70;x<737;x+=30){c.beginPath();c.moveTo(x,62);c.lineTo(x,403);c.stroke()}
+ for(let y=70;y<408;y+=30){c.beginPath();c.moveTo(60,y);c.lineTo(742,y);c.stroke()}
+ c.save();c.translate(400,237);
+ if(s.role==='toy'){
+  repairRoundRect(-235,-94,470,192,42,'#e88145','#ffc18c');
+  repairRoundRect(-136,-135,268,86,20,'#6089ab','#d8e6e9');
+  repairRoundRect(-105,-113,208,55,12,'#aad4e1');
+  for(const x of [-158,160]){c.beginPath();c.arc(x,106,52,0,Math.PI*2);c.fillStyle='#192633';c.fill();c.beginPath();c.arc(x,106,23,0,Math.PI*2);c.fillStyle='#b9c9cc';c.fill()}
+  repairRoundRect(-207,-34,414,110,24,'#df975a','#f7bd83');
+  repairRoundRect(-25,-20,50,45,11,'#cc5e51');
+ }else if(s.role==='vacuum'){
+  c.beginPath();c.ellipse(0,13,248,172,0,0,Math.PI*2);c.fillStyle='#aebec4';c.fill();c.lineWidth=13;c.strokeStyle='#25343f';c.stroke();
+  c.beginPath();c.ellipse(0,-5,224,145,0,0,Math.PI*2);c.fillStyle='#5e879e';c.fill();
+  c.beginPath();c.ellipse(0,-13,170,102,0,0,Math.PI*2);c.strokeStyle='#9bbaca';c.lineWidth=4;c.stroke();
+  repairRoundRect(-68,-81,136,68,16,'#273b50','#a9cad9');
+  repairRoundRect(-38,-60,76,15,7,'#db6862');
+ }else if(s.role==='drone'){
+  for(const [x,y] of [[-170,-100],[170,-100],[-170,110],[170,110]]){
+    c.strokeStyle='#8dcbd5';c.lineWidth=15;c.beginPath();c.moveTo(0,0);c.lineTo(x,y);c.stroke();
+    c.beginPath();c.arc(x,y,44,0,Math.PI*2);c.fillStyle='#243b50';c.fill();c.strokeStyle='#c2dae3';c.lineWidth=7;c.stroke();
+    c.strokeStyle='#79c9dd';c.lineWidth=5;c.beginPath();c.moveTo(x-25,y);c.lineTo(x+25,y);c.moveTo(x,y-25);c.lineTo(x,y+25);c.stroke();
+  }
+  repairRoundRect(-116,-79,232,158,29,'#c7b9a2','#f9e3be');
+  repairRoundRect(-66,-45,132,90,16,'#3b586e','#bfd8df');
+  repairRoundRect(-45,-21,90,42,12,'#dc555a');
+ }else if(s.role==='computer'){
+  repairRoundRect(-240,-135,480,260,17,'#2d4050','#a4bdc8');
+  repairRoundRect(-212,-112,424,213,11,'#519bb1','#d0f0f3');
+  repairRoundRect(-184,-85,368,162,9,'#1d4b68');
+  repairRoundRect(-80,125,160,20,7,'#a8b7c2');
+  c.fillStyle='#ffe18a';c.font='bold 34px system-ui';c.fillText('KOLP-PC',-75,0);
+ }else if(s.role==='bicycle'){
+  for(const x of [-170,170]){c.beginPath();c.arc(x,78,87,0,Math.PI*2);c.strokeStyle='#c2dae3';c.lineWidth=13;c.stroke();}
+  c.strokeStyle='#f9b350';c.lineWidth=19;c.beginPath();c.moveTo(-170,78);c.lineTo(-53,-60);c.lineTo(55,78);c.lineTo(-170,78);c.moveTo(-53,-60);c.lineTo(170,78);c.stroke();
+  repairRoundRect(-110,-90,105,19,7,'#293c4a');
+ }else if(s.role==='lamp'){
+  repairRoundRect(-175,119,350,34,13,'#405565','#b9ccce');
+  repairRoundRect(-25,-55,50,180,13,'#b3c5ca');
+  repairRoundRect(-100,-135,200,95,24,'#edc576','#fff2c3');
+  c.fillStyle='#fef5cb';c.beginPath();c.arc(0,-50,37,0,Math.PI*2);c.fill();
+ }else if(s.role==='console'){
+  repairRoundRect(-232,-112,464,232,26,'#222f46','#a7b3d2');
+  repairRoundRect(-120,-78,240,153,16,'#6387c5','#a3e6ee');
+  repairRoundRect(-210,-25,76,45,12,'#40576c');
+  c.fillStyle='#d5e6f4';c.font='bold 30px system-ui';c.fillText('KOLP',-50,16);
+ }else{
+  repairRoundRect(-225,-124,450,250,26,'#d39b65','#f9d49f');
+  repairRoundRect(-176,-80,225,164,18,'#374953','#d9e8e9');
+  for(let r=72;r>5;r-=13){c.beginPath();c.arc(-65,4,r,0,Math.PI*2);c.strokeStyle='rgba(167,198,206,.55)';c.lineWidth=5;c.stroke()}
+  repairRoundRect(89,-77,89,61,12,'#b4d7ce','#d3f0e2');
+  repairRoundRect(65,13,121,58,8,'#243849','#8db5cb');
+  c.strokeStyle='#e7e0b5';c.lineWidth=9;c.beginPath();c.arc(0,-120,84,Math.PI*1.12,Math.PI*1.88);c.stroke();
+ }
+ c.restore();
+ // Left-hand tray, matching holes, dragged screw, and installed screw heads.
+ c.save();c.fillStyle='rgba(12,28,40,.87)';c.fillRect(51,74,68,335);
+ c.strokeStyle='#e3bb6e';c.lineWidth=2;c.strokeRect(51,74,68,335);
+ c.fillStyle='#ffedbd';c.textAlign='center';c.font='bold 11px system-ui';c.fillText('SCHRAUBEN',85,94);
+ for(let i=0;i<s.screwTarget;i++){
+  const [x,y]=repairSupplyPosition(i);
+  if(s.screwInserted[i]||(repairDrag&&repairDrag.index===i))continue;
+  c.beginPath();c.arc(x,y,16,0,Math.PI*2);c.fillStyle='#c9d6d9';c.fill();
+  c.strokeStyle='#364b56';c.lineWidth=4;c.beginPath();c.moveTo(x-9,y);c.lineTo(x+9,y);c.moveTo(x,y-9);c.lineTo(x,y+9);c.stroke();
+  c.fillStyle='#1c3441';c.font='bold 10px system-ui';c.fillText(String(i+1),x+23,y+4);
+ }
+ c.restore();
+ const positions=repairLayout();
+ positions.forEach(([x,y],i)=>{
+  const inserted=s.screwInserted[i],t=s.screwProgress[i],active=s.selected===i;
+  c.save();c.translate(x,y);
+  c.shadowBlur=active?28:12;c.shadowColor=active?'#ffe16a':'#0a1a29';
+  c.beginPath();c.arc(0,0,39,0,Math.PI*2);c.fillStyle=t>=1?'#449474':inserted?'#1f3647':'#162936';c.fill();
+  c.shadowBlur=0;
+  c.beginPath();c.arc(0,0,34,0,Math.PI*2);c.fillStyle=inserted?'#a9b5b9':'#152b36';c.fill();
+  if(inserted){
+   c.beginPath();c.arc(-6,-7,24,0,Math.PI*2);c.fillStyle='#d9e3e3';c.fill();
+   c.beginPath();c.arc(0,0,39,-Math.PI/2,-Math.PI/2+t*2*Math.PI);c.strokeStyle=t>=1?'#4df0a1':'#ffd170';c.lineWidth=7;c.stroke();
+   c.rotate(t*Math.PI*2*1.25);
+   c.fillStyle='#384c57';c.fillRect(-5,-21,10,42);c.fillRect(-21,-5,42,10);
+  }else{
+   c.setLineDash([6,6]);c.beginPath();c.arc(0,0,28,0,Math.PI*2);c.strokeStyle='#ffe1a0';c.lineWidth=3;c.stroke();c.setLineDash([]);
+   c.font='bold 18px system-ui';c.textAlign='center';c.fillStyle='#ffeab7';c.fillText(String(i+1),0,6);
+  }
+  c.restore();
+  if(t>=1){c.font='bold 27px system-ui';c.fillStyle='#81f4a8';c.textAlign='center';c.fillText('✓',x+46,y-32)}
+ });
+ if(repairDrag){
+  const {x,y,index}=repairDrag;
+  c.save();c.shadowColor='#ffe28b';c.shadowBlur=24;
+  c.fillStyle='#e0e9ed';c.beginPath();c.arc(x,y,20,0,Math.PI*2);c.fill();
+  c.shadowBlur=0;c.fillStyle='#38505c';c.fillRect(x-13,y-3,26,6);c.fillRect(x-3,y-13,6,26);
+  c.font='bold 14px system-ui';c.textAlign='center';c.fillStyle='#ffebae';c.fillText('Schraube '+(index+1),x,y-29);c.restore();
+ }
+ const extras=repairJobs[s.role].extras||[];
+ extras.forEach((ex,i)=>{
+  const done=s.extrasDone[i];
+  c.save();c.translate(ex.x,ex.y);
+  c.beginPath();c.arc(0,0,28,0,Math.PI*2);c.fillStyle=done?'#3b9f6a':'rgba(50,145,207,.23)';c.fill();
+  c.lineWidth=done?4:3;c.strokeStyle=done?'#96ffd1':'#84ddff';c.stroke();
+  c.font='22px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#f3fbff';c.fillText(done?'✓':ex.emoji||'●',0,1);
+  c.restore();
+  c.font='bold 13px system-ui';c.textAlign='center';c.fillStyle=done?'#96ffd1':'#d2ecff';c.fillText(i===0?'Einsetzen: '+sparePartSpecs.find(p=>p.role===s.role).name:ex.label,ex.x,ex.y+45);
+ });
+ const screwInserted=s.screwInserted.filter(Boolean).length;
+ const screwComplete=s.screwProgress.filter(x=>x>=1).length;
+ const extrasComplete=s.extrasDone.filter(Boolean).length;
+ if(s.mode==='screws'){
+   $('repairProgress').textContent=`🔩 ${screwInserted}/${s.screwTarget} eingesetzt · ${screwComplete}/${s.screwTarget} fest`;
+   $('repairInstruction').textContent=repairDrag?'Schraube zum Loch mit derselben Nummer ziehen.':s.selected>=0?'↻ Jetzt im Uhrzeigersinn um den Schraubenkopf drehen':screwInserted<s.screwTarget?'Schrauben links greifen → zum Loch mit gleicher Nummer ziehen → festdrehen.':'Alle Schrauben einsetzen und dann festdrehen.';
+ }else{
+   $('repairProgress').textContent=`🔩 ${s.screwTarget} / ${s.screwTarget} Schrauben · ✨ ${extrasComplete} / ${extras.length} Extras`;
+   $('repairInstruction').textContent=extrasComplete===extras.length?'Fertig!':'Setze das gefundene Ersatzteil ein und teste danach das Gerät.';
+ }
+}
+
+const QUEST_ORDER=['toy','vacuum','drone','radio','computer','bicycle','lamp','console'];
+const QUEST_LOCATIONS=['17 / 9','33 / 18','46 / 33','59 / 33','74 / 52','89 / 73','114 / 60','128 / 95'];
+function questUi(){
+ const index=questStage-1;
+ if(questStage===0){$('questTitle').textContent='💬 Mission 1: Sprich mit Mira';$('questText').textContent='Sprich mit Mira in der Nähe des Starts (F).';}
+ else if(index<QUEST_ORDER.length){const job=repairJobs[QUEST_ORDER[index]];
+  $('questTitle').textContent=job.emoji+' Mission '+(questStage+1)+': '+job.name;
+  $('questText').textContent='Werkstatt von '+job.owner+' bei X / Z '+QUEST_LOCATIONS[index]+' · '+job.cost+' 🔩';
+ }else if(index===QUEST_ORDER.length){$('questTitle').textContent='🌊 Letzte Mission: See erkunden';$('questText').textContent='Schwimme im See bei X 97 / Z 37.';}
+ else{$('questTitle').textContent='🏆 Alle acht Reparaturen geschafft!';$('questText').textContent='Alle Werkstätten repariert und den See erkundet!';}
+ $('xpNum').textContent=xp;
+}
+function advanceQuest(){questStage=Math.min(QUEST_ORDER.length+2,questStage+1);xp+=30;questUi();sound('build');notice(questStage===QUEST_ORDER.length+2?'🏆 Alle Werkstatt-Quests geschafft!':'✨ Mission geschafft! +30 XP')}
+function questProgress(){
+ let keepGoing=true;
+ while(keepGoing){const previous=questStage;
+  if(questStage>=1&&questStage<=QUEST_ORDER.length&&repairDone[QUEST_ORDER[questStage-1]])advanceQuest();
+  else if(questStage===QUEST_ORDER.length+1&&questLake)advanceQuest();
+  keepGoing=previous!==questStage;
+ }
+ questUi();
+}
+function nearestNPC(){let nearest=null,dist=3.0;for(let i=0;i<npcs.length;i++){const n=npcs[i],d=Math.hypot(n.x-player.x,n.z-player.z);if(d<dist){dist=d;nearest=i}}return nearest}
+function talk(){
+ if(repairSession)return;
+ const i=nearestNPC();if(i===null){notice('💬 Geh näher zu einem Dorfbewohner!');return}
+ dialogNPC=i;const n=npcs[i];const yes=$('npcAccept');yes.disabled=false;
+ if(n.role){
+   const job=repairJobs[n.role],done=repairDone[n.role],accepted=repairQuestActive(n.role);
+   const part=sparePartSpecs.find(p=>p.role===n.role);
+   if(done){
+     $('npcWords').textContent=`${n.name}: Vielen Dank! ${job.name} funktioniert wieder! 🥳`;
+     yes.textContent='Alles klar';
+   }else if(!accepted){
+     $('npcWords').textContent=`${n.name}: Mein ${job.name} ist kaputt. Kannst du mir helfen? Nimm meine Quest an: Danach erscheint das ${part.name} in der Welt. Für die Reparatur brauchst du zusätzlich ${job.cost} Schrauben.`;
+     yes.textContent='📋 Reparaturquest annehmen';
+   }else if(!partOwned(n.role)){
+     $('npcWords').textContent=`${n.name}: Gut, dass du meine Quest angenommen hast! Suche jetzt ${part.name} draußen in der Welt. Ungefähr bei X ${Math.round(part.x)} / Z ${Math.round(part.z)}. Du hast ${screwCount} Schrauben; benötigt: ${job.cost}.`;
+     yes.textContent='🔎 Weiter suchen';
+   }else if(screwCount<job.cost){
+     $('npcWords').textContent=`${n.name}: Super, du hast ${part.name}! Sammle noch ${job.cost-screwCount} Schrauben, damit wir ${job.name} reparieren können.`;
+     yes.textContent='🔩 Schrauben suchen';
+   }else{
+     $('npcWords').textContent=`${n.name}: Danke! Du hast ${part.name} und ${screwCount} Schrauben. Bereit? Wir reparieren ${job.name} jetzt gemeinsam!`;
+     yes.textContent=`🔧 Jetzt reparieren (${job.cost} 🔩)`;
+   }
+ }else{
+   $('npcWords').textContent=questStage===0?'Mira: Willkommen! In den acht Werkstätten warten Aufgaben. Sprich zuerst mit dem Besitzer und nimm seine Quest an, damit das Ersatzteil erscheint!':
+     'Dorfbewohner: Sprich mit einem Werkstatt-NPC, nimm seine Quest an und suche erst danach das passende Ersatzteil draußen.';
+   yes.textContent=questStage===0?'Auftrag annehmen':'Okay';
+ }
+ $('npcSpeech').style.display='block';
+}
+function closeTalk(accept){
+ $('npcSpeech').style.display='none';if(!accept||dialogNPC===null){dialogNPC=null;return}
+ const n=npcs[dialogNPC];
+ if(n.role&&!repairDone[n.role]){
+  if(!repairQuestActive(n.role)){
+   acceptedRepairQuests.add(n.role);
+   const part=sparePartSpecs.find(p=>p.role===n.role);
+   sound('build');notice('📋 '+n.name+'s Quest angenommen! '+part.emoji+' '+part.name+' ist jetzt auffindbar.');
+  }else if(partOwned(n.role)&&screwCount>=repairJobs[n.role].cost){startManualRepair(n.role)}
+ }else if(!n.role&&questStage===0){advanceQuest();questProgress()}
+ dialogNPC=null;
+}
+function updateAdventure(dt){
+ npcGreetingTimer=Math.max(0,npcGreetingTimer-dt);
+ if(npcGreetingTimer<=0 && $('npcSpeech').style.display!=='block'){
+   const nearby=nearestNPC();
+   if(nearby!==null){const n=npcs[nearby];notice(n.role?`🔧 ${n.name}: F drücken zum Reparieren`:'💬 F drücken zum Reden');npcGreetingTimer=16;}
+ }
+ if(swimming&&!questLake){questLake=true;questProgress();}
+}
+$('npcAccept').addEventListener('click',()=>closeTalk(true));$('npcClose').addEventListener('click',()=>closeTalk(false));
+$('talkBtn').addEventListener('click',talk);
+questUi();
+$('diveBtn').addEventListener('pointerdown',e=>{e.preventDefault();diveHeld=true;$('diveBtn').setPointerCapture(e.pointerId)});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('diveBtn').addEventListener(ev,()=>diveHeld=false);
+questUi();
+
+function updateNPCs(dt){
+ if(!playing)return;
+ for(const n of npcs){
+   if(n.stationary)continue;
+   n.turn-=dt;
+   if(n.turn<=0){n.turn=1.6+random(n.phase+Math.floor(elapsed)*.13)*2.7;
+     const toward=Math.atan2(n.homeX-n.x,n.homeZ-n.z);
+     n.angle=(Math.hypot(n.x-n.homeX,n.z-n.homeZ)>10?toward:n.angle+(random(n.phase+elapsed)-.5)*2.4);
+   }
+   const dx=Math.sin(n.angle)*n.pace*dt,dz=Math.cos(n.angle)*n.pace*dt;
+   const nx=n.x+dx,nz=n.z+dz;
+   const blocked=inWater(nx,nz) || isSolid(Math.floor(nx),1,Math.floor(nz)) || isSolid(Math.floor(nx),2,Math.floor(nz));
+   if(blocked){n.angle+=Math.PI*.78;n.turn=.5;continue}
+   n.x=nx;n.z=nz;n.walk+=dt*8*n.pace;
+ }
+}
+function rebuildNPCs(){
+ const a=[];
+ for(const n of npcs){
+   if(Math.hypot(n.x-player.x,n.z-player.z)>46)continue;
+   const working=!!(n.role&&repairDone[n.role]);const c=Math.cos(n.angle),si=Math.sin(n.angle),swing=working?Math.sin(elapsed*3+n.phase)*.24:Math.sin(n.walk)*.14;
+   function part(dx,y,dz,sx,sy,sz,id){
+     transformCube(a,n.x+dx*c+dz*si,1+y,n.z+dz*c-dx*si,sx,sy,sz,id,n.angle);
+   }
+   // Head, two swinging arms and two legs in a recognizable blocky style.
+   part(-.20,0,-.04+swing,.34,.65,.38,14);
+   part(.20,0,-.04-swing,.34,.65,.38,14);
+   part(-.20,-.01,-.11+swing,.42,.13,.5,8);
+   part(.20,-.01,-.11-swing,.42,.13,.5,8);
+   part(0,.66,0,.92,.89,.58,n.shirt);
+   part(-.61,.80,-swing,.28,.76,.35,n.shirt);
+   part(.61,working?1.06:.80,swing,.28,.76,.35,n.shirt);
+   part(0,1.56,0,.72,.68,.69,8);
+   part(-.16,1.85,.352,.075,.08,.033,13);
+   part(.16,1.85,.352,.075,.08,.033,13);
+ }
+ const verts=new Float32Array(a);gl.bindBuffer(gl.ARRAY_BUFFER,npcBuffer);
+ gl.bufferData(gl.ARRAY_BUFFER,verts,gl.DYNAMIC_DRAW);npcCount=verts.length/10;
+}
+
+// Workshop exhibits: broken toy and vacuum transform into repaired devices after interaction.
+const workshopBuffer=gl.createBuffer();let workshopCount=0;
+function rebuildWorkshopProps(){
+ const a=[];const tick=elapsed;
+ function block(x,y,z,sx,sy,sz,id){transformCube(a,x,y,z,sx,sy,sz,id,0)}
+ // Toni's toy on a low table inside the first house.
+ block(16.2,1.0,9.3,1.3,.65,.95,3);
+ block(16.2+(repairDone.toy?Math.sin(tick*2.7)*.30:0),1.69,9.3,.75,.32,.5,repairDone.toy?4:5);
+ const toyDX=repairDone.toy?Math.sin(tick*2.7)*.30:0;
+ block(15.95+toyDX,1.62,9.65,.18,.18,.22,14);block(16.45+toyDX,1.62,9.65,.18,.18,.22,14);
+ if(repairDone.toy)block(16.2+toyDX,1.9,9.3,.28,.11,.44,7);
+ // Lina's vacuum robot: body, wheels, indicator LED.
+ block(31.3,1.0,17.2,1.2,.6,1.1,3);
+ const vacuumX=31.3+(repairDone.vacuum?Math.sin(tick*.85)*.60:0),vacuumZ=17.2+(repairDone.vacuum?Math.cos(tick*.72)*.75:0);
+ block(vacuumX,1.35,vacuumZ,.84,.42,.78,repairDone.vacuum?4:18);
+ block(vacuumX-.43,1.31,vacuumZ,.14,.26,.26,14);block(vacuumX+.43,1.31,vacuumZ,.14,.26,.26,14);
+ block(vacuumX,1.69,vacuumZ,.24,.065,.24,repairDone.vacuum?7:5);
+ // Ben's repair drone on a workbench.
+ block(44,1.0,32,1.8,.7,1.1,3);
+ const droneY=repairDone.drone?2.45+Math.sin(tick*2)*.38:1.78;
+ block(44,droneY,32,1.05,.26,.62,repairDone.drone?4:5);
+ for(const dx of [-.68,.68])for(const dz of [-.48,.48]){
+  block(44+dx,droneY,32+dz,.42,.09,.43,14);
+  if(repairDone.drone)block(44+dx,droneY+.08,32+dz,.40,.04,.06,7);
+ }
+ // Nele's radio and its lit display once repaired.
+ block(57,1.0,32,1.9,.65,1.1,3);
+ block(57,1.71,32,1.2,.55,.42,repairDone.radio?4:5);
+ block(56.7,1.91,32.23,.5,.24,.035,repairDone.radio?(Math.sin(tick*5)>0?7:4):14);
+ block(57.34,1.86,32.25,.18,.18,.045,2);
+ // New computer and its monitor / keyboard.
+ block(72.5,1.0,51.2,2,.75,1.25,3);
+ block(72.5,1.84,51.2,1.22,.81,.21,repairDone.computer?4:14);
+ block(72.5,1.86,51.33,.93,.58,.04,repairDone.computer?(Math.sin(tick*2)>0?7:4):5);
+ block(72.5,1.45,51.78,1.24,.08,.28,2);
+ // New bicycle: wheels, frame and seat.
+ block(87.6,1,72.3,2,.65,1.4,3);
+ for(const zz of [71.9,72.8])block(87.6,1.73+(repairDone.bicycle?Math.sin(tick*5)*.05:0),zz,.12,.68,.52,repairDone.bicycle?4:14);
+ block(87.6,2.1,72.35,.17,.13,1.25,repairDone.bicycle?7:5);
+ // New lamp.
+ block(112.6,1,59,1.8,.65,1.4,3);
+ block(112.6,1.76,59,.18,.52,.18,2);
+ block(112.6,2.22,59,.65,.38,.55,repairDone.lamp?(Math.sin(tick*2.6)>-.1?7:4):5);
+ // New game console.
+ block(126.6,1,94,2,.65,1.4,3);
+ block(126.6,1.68,94,1.12,.28,.8,repairDone.console?4:14);
+ block(126.6,1.84,94.41,.63,.1,.07,repairDone.console?(Math.sin(tick*4)>0?7:4):5);
+ gl.bindBuffer(gl.ARRAY_BUFFER,workshopBuffer);
+ const verts=new Float32Array(a);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.DYNAMIC_DRAW);workshopCount=verts.length/10;
+}
+
+function bind(buf){gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(const [i,l,s] of [[loc.pos,3,0],[loc.nor,3,3],[loc.col,3,6],[loc.mat,1,9]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,l,gl.FLOAT,false,stride,s*4)}}
+function v3(x=0,y=0,z=0){return [x,y,z]}const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,n)=>a.map(v=>v*n),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>mul(a,1/(Math.hypot(...a)||1));
+function perspective(fov,aspect,near,far){const f=1/Math.tan(fov/2),nf=1/(near-far);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0])}
+function lookAt(eye,target){const z=norm(sub(eye,target)),x=norm(cross([0,1,0],z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1])}
+// Invisible playable-area barrier. The procedural world remains visible beyond it.
+// 320 x 320 blocks, centered near the original starting area.
+const PLAY_AREA={minX:-138,maxX:182,minZ:-140,maxZ:180};
+const PLAYER_MARGIN=.28;
+let barrierNoticeCooldown=0;
+function insidePlayArea(x,z){return x>=PLAY_AREA.minX+PLAYER_MARGIN&&x<=PLAY_AREA.maxX-PLAYER_MARGIN&&z>=PLAY_AREA.minZ+PLAYER_MARGIN&&z<=PLAY_AREA.maxZ-PLAYER_MARGIN}
+function clampToPlayArea(){
+ const wasX=player.x,wasZ=player.z;
+ player.x=Math.max(PLAY_AREA.minX+PLAYER_MARGIN,Math.min(PLAY_AREA.maxX-PLAYER_MARGIN,player.x));
+ player.z=Math.max(PLAY_AREA.minZ+PLAYER_MARGIN,Math.min(PLAY_AREA.maxZ-PLAYER_MARGIN,player.z));
+ if(player.x!==wasX||player.z!==wasZ){
+   if(player.x!==wasX)player.vx=0;
+   if(player.z!==wasZ)player.vz=0;
+   if(barrierNoticeCooldown<=0){notice('Hier endet dein Erkundungsgebiet.');barrierNoticeCooldown=3.5;}
+ }
+}
+// Garage and car shop. Only successful one-time repair payments count.
+const CAR_STORAGE='kolpcraft-garage-v1';
+const CAR_MODELS=[
+ {id:'mini',name:'Stadtflitzer',price:70,emoji:'🚙',body:9,speed:13.0,turn:2.45,desc:'Klein und wendig – ideal für die Stadt.'},
+ {id:'van',name:'Werkstatt-Van',price:155,emoji:'🚐',body:4,speed:11.2,turn:1.75,desc:'Groß und gemütlich – gut für Ausflüge.'},
+ {id:'sport',name:'Sportwagen',price:270,emoji:'🏎️',body:5,speed:20.0,turn:2.7,desc:'Schnell und sportlich für lange Strecken.'},
+ {id:'rainbow',name:'ADMIN RAINBOW X',price:90000,emoji:'🌈',body:9,speed:48,turn:3.0,desc:'⚡ EXTREM SCHNELL! Neon-Karosserie, Rennspoiler und ein leuchtender Regenbogen-Trail beim Fahren.'}
+];
+let money=0,paidRepairs=new Set(),ownedCars=[],drivingCar=null,carSpeed=0;
+let rainbowTrail=[],rainbowTrailTimer=0;const RAINBOW_COLORS=[[1,.18,.26],[1,.52,.09],[1,.91,.12],[.2,1,.32],[.19,.7,1],[.55,.29,1],[1,.3,.85]];
+try{const st=JSON.parse(localStorage.getItem(CAR_STORAGE)||'{}');money=Number.isFinite(st.money)?Math.max(0,st.money):0;
+ paidRepairs=new Set(Array.isArray(st.paidRepairs)?st.paidRepairs.filter(r=>repairJobs[r]):[]);
+ ownedCars=Array.isArray(st.cars)?st.cars.filter(c=>CAR_MODELS.some(m=>m.id===c.id)).map(c=>({...c,heading:c.heading||0,x:Number(c.x)||25,z:Number(c.z)||25})):[];
+}catch(e){console.warn('Garage konnte nicht geladen werden',e)}
+function saveGarage(){try{localStorage.setItem(CAR_STORAGE,JSON.stringify({money,paidRepairs:[...paidRepairs],cars:ownedCars.map(c=>({id:c.id,x:c.x,z:c.z,heading:c.heading}))}))}catch(e){console.warn('Garage konnte nicht gespeichert werden',e)}}
+function updateMoney(){ $('moneyCounter').textContent='🪙 '+money+' Münzen';$('shopMoney').textContent='🪙 Guthaben: '+money+' Münzen'; }
+function awardRepairCoins(role){if(!moneyMode||paidRepairs.has(role))return 0;const reward=40+repairJobs[role].cost*15;paidRepairs.add(role);money+=reward;updateMoney();saveGarage();return reward}
+function openCarShop(){if(!moneyMode||repairSession||drivingCar)return;$('shopOverlay').classList.add('open');$('shopOverlay').setAttribute('aria-hidden','false');renderShop();$('shopClose').focus()}
+function closeCarShop(){$('shopOverlay').classList.remove('open');$('shopOverlay').setAttribute('aria-hidden','true');canvas.focus({preventScroll:true})}
+function renderShop(){updateMoney();$('shopCars').innerHTML='';for(const model of CAR_MODELS){
+ const article=document.createElement('article');article.className='shopCar';if(model.id==='rainbow')article.classList.add('rainbowShopCar');
+ const owned=ownedCars.some(c=>c.id===model.id);
+ const title=document.createElement('h3');title.textContent=model.emoji+' '+model.name;
+ const info=document.createElement('p');info.textContent=model.desc;
+ const cost=document.createElement('p');cost.textContent=owned?'✅ Bereits gekauft':'🪙 '+model.price+' Münzen';
+ const btn=document.createElement('button');btn.textContent=owned?'✅ Geh zu deinem Auto':money>=model.price?'🚗 Kaufen':'🔒 Nicht genug Münzen';btn.disabled=!owned&&money<model.price;
+ btn.addEventListener('click',()=>{if(owned){const car=ownedCars.find(c=>c.id===model.id);if(car){player.x=car.x+2;player.z=car.z+1;player.y=1;player.vy=0;notice('🚗 Dein '+model.name+' steht gleich neben dir!')}closeCarShop();return}buyCar(model.id)});
+ article.append(title,info,cost,btn);$('shopCars').append(article)
+ }}
+function parkingPosition(){
+ const baseX=insideWorkshop()?22.5:player.x,baseZ=insideWorkshop()?25:player.z;
+ for(let r=3;r<=15;r+=2)for(let k=0;k<16;k++){
+  const a=k*Math.PI/8,x=baseX+Math.cos(a)*r,z=baseZ+Math.sin(a)*r;
+  if(!insidePlayArea(x,z)||inWater(x,z)||insideAnyHouse(x,z))continue;
+  if(ownedCars.some(c=>Math.hypot(c.x-x,c.z-z)<4))continue;
+  if(!collideHorizontal(x,z))return {x,z};
+ }
+ return {x:23+ownedCars.length*4,z:26};
+}
+function insideAnyHouse(x,z){return HOUSE_AREAS.some(h=>x>h.minX-2&&x<h.maxX+2&&z>h.minZ-2&&z<h.maxZ+2)}
+function buyCar(id){if(!moneyMode)return;const model=CAR_MODELS.find(m=>m.id===id);if(!model||money<model.price||ownedCars.some(c=>c.id===id))return;
+ const spot=parkingPosition();money-=model.price;ownedCars.push({id,x:spot.x,z:spot.z,heading:Math.PI});saveGarage();updateMoney();renderShop();closeCarShop();notice(model.emoji+' '+model.name+' gekauft! Fahre mit G los.');sound('build')}
+function nearestCar(){let best=null,dist=3.6;for(const c of ownedCars){const d=Math.hypot(c.x-player.x,c.z-player.z);if(d<dist){best=c;dist=d}}return best}
+function toggleCar(){
+ if(!moneyMode)return;
+ if(repairSession||$('shopOverlay').classList.contains('open'))return;
+ if(drivingCar!==null){
+  const car=drivingCar;drivingCar=null;carSpeed=0;rainbowTrail=[];
+  const angle=car.heading+Math.PI/2;
+  let x=car.x+Math.sin(angle)*2.1,z=car.z+Math.cos(angle)*2.1;
+  if(!insidePlayArea(x,z)||collideHorizontal(x,z)){x=car.x;z=car.z+2.3}
+  player.x=x;player.z=z;player.y=1;player.vx=player.vz=player.vy=0;
+  saveGarage();updateHud();notice('🚶 Ausgestiegen');return;
+ }
+ const car=nearestCar();if(!car){notice('🚗 Geh zu einem gekauften Auto!');return}
+ drivingCar=car;carSpeed=0;rainbowTrail=[];rainbowTrailTimer=0;player.x=car.x;player.z=car.z;player.y=1;
+ player.vx=player.vz=player.vy=0;fly=false;cam.yaw=car.heading;
+ updateHud();notice('🚗 WASD fahren und lenken · G aussteigen');
+}
+function updateCars(dt){
+ if(!drivingCar)return;
+ const model=CAR_MODELS.find(m=>m.id===drivingCar.id);
+ if(!model){drivingCar=null;rainbowTrail=[];return}
+ const gas=((keys.KeyW||keys.ArrowUp)?1:0)-((keys.KeyS||keys.ArrowDown)?1:0)-joy[1];
+ const steer=((keys.KeyD||keys.ArrowRight)?1:0)-((keys.KeyA||keys.ArrowLeft)?1:0)+joy[0];
+ const max=model.speed;const target=Math.max(-max*.45,Math.min(max,gas>0?max:gas<0?-max*.45:0));
+ carSpeed+=(target-carSpeed)*Math.min(1,dt*(gas?2.4:3.8));
+ if(Math.abs(carSpeed)<.035)carSpeed=0;
+ if(Math.abs(carSpeed)>.2)drivingCar.heading-=Math.max(-1,Math.min(1,steer))*model.turn*dt*Math.min(1,Math.abs(carSpeed)/5)*Math.sign(carSpeed);
+ const dx=Math.sin(drivingCar.heading)*carSpeed*dt,dz=Math.cos(drivingCar.heading)*carSpeed*dt;
+ const nx=drivingCar.x+dx,nz=drivingCar.z+dz;
+ if(insidePlayArea(nx,nz)&&!inWater(nx,nz)&&!insideAnyHouse(nx,nz)&&!isSolid(Math.floor(nx),1,Math.floor(nz))){drivingCar.x=nx;drivingCar.z=nz}
+ else {carSpeed=0;if(barrierNoticeCooldown<=0){notice('🚧 Hier kannst du nicht weiterfahren');barrierNoticeCooldown=2}}
+ player.x=drivingCar.x;player.z=drivingCar.z;player.y=1;player.vy=0;player.grounded=true;
+ if(model.id==='rainbow'&&Math.abs(carSpeed)>2){
+  rainbowTrailTimer+=dt;
+  if(rainbowTrailTimer>=.055){rainbowTrailTimer=0;rainbowTrail.push({x:drivingCar.x-Math.sin(drivingCar.heading)*2.1,z:drivingCar.z-Math.cos(drivingCar.heading)*2.1,heading:drivingCar.heading,born:elapsed});if(rainbowTrail.length>70)rainbowTrail.shift()}
+ }
+ rainbowTrail=rainbowTrail.filter(p=>elapsed-p.born<3.2);
+ // A chase camera follows the car smoothly.
+ cam.yaw=drivingCar.heading;
+ if(Math.abs(carSpeed)>.4&&Math.random()<dt*.55)sound('step');
+}
+const carBuffer=gl.createBuffer();let carVertices=0;
+function drawCars(){if(!moneyMode||!ownedCars.length){carVertices=0;return}
+ const a=[];
+ for(const c of ownedCars){
+  const m=CAR_MODELS.find(m=>m.id===c.id);if(!m)continue;
+  const isVan=c.id==='van',isSport=c.id==='sport',isRainbow=c.id==='rainbow';
+  const w=isVan?2.35:isSport?2.18:isRainbow?2.25:1.9,l=isVan?3.5:isSport?3.9:isRainbow?4.1:2.95,base=.18;
+  function part(dx,y,dz,sx,sy,sz,id,rotate=0){const cs=Math.cos(c.heading),sn=Math.sin(c.heading);
+   transformCube(a,c.x+dx*cs+dz*sn,y,c.z+dz*cs-dx*sn,sx,sy,sz,id,c.heading+rotate)}
+  part(0,1.05+base,0,w,.62,l,m.body);
+  part(0,1.62+base,isVan?-.12:-.24,w*.77,isVan?1.06:.68,l*(isVan?.76:.53),isVan?4:8);
+  part(0,1.5+base,l*.25,w*.7,.43,.13,4);
+  part(0,1.49+base,-l*.28,w*.7,.33,.13,13);
+  for(const x of [-w*.52,w*.52])for(const z of [-l*.34,l*.34]){
+   part(x,.88+base,z,.26,.7,.72,14);
+   part(x,.9+base,z,.12,.43,.43,13);
+  }
+  for(const x of [-w*.33,w*.33])part(x,1.29+base,l*.51,.32,.2,.08,7);
+  for(const x of [-w*.33,w*.33])part(x,1.29+base,-l*.51,.32,.2,.08,5);
+  if(isRainbow){
+   // Wide rear spoiler, bright nose and racing stripes identify the admin car.
+   part(0,1.95+base,-l*.42,w*1.12,.13,.4,14);
+   for(const x of [-w*.38,w*.38])part(x,1.47+base,-l*.42,.12,.52,.14,13);
+   part(0,1.68+base,l*.11,.25,.07,l*.62,10);
+   for(const x of [-w*.45,w*.45])part(x,1.08+base,l*.44,.2,.19,.3,7);
+  }
+ }
+ const verts=new Float32Array(a);gl.bindBuffer(gl.ARRAY_BUFFER,carBuffer);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.DYNAMIC_DRAW);carVertices=verts.length/10;
+}
+// Animated rainbow ribbons mark the driven path for a few seconds.
+const rainbowBuffer=gl.createBuffer();let rainbowVertices=0;
+function drawRainbowTrail(){
+ if(!moneyMode||!rainbowTrail.length){rainbowVertices=0;return}
+ const a=[];const rows=RAINBOW_COLORS.length;
+ for(const p of rainbowTrail){
+  const age=Math.max(0,elapsed-p.born),fade=Math.max(0,1-age/3.2);
+  if(fade<=0)continue;
+  const width=2.3*fade,cs=Math.cos(p.heading),sn=Math.sin(p.heading);
+  for(let k=0;k<rows;k++){
+   const offset=(k-(rows-1)/2)*(width/rows);
+   const x=p.x+offset*cs,z=p.z-offset*sn;
+   const start=a.length;
+   transformCube(a,x,.14+Math.sin(age*3+k*.8)*.04,z,width/rows+.018,.025+fade*.08,.55,8,p.heading);
+   for(let j=start;j<a.length;j+=10){a[j+6]=RAINBOW_COLORS[k][0]*(.45+.55*fade);a[j+7]=RAINBOW_COLORS[k][1]*(.45+.55*fade);a[j+8]=RAINBOW_COLORS[k][2]*(.45+.55*fade)}
+  }
+ }
+ const verts=new Float32Array(a);gl.bindBuffer(gl.ARRAY_BUFFER,rainbowBuffer);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.DYNAMIC_DRAW);rainbowVertices=verts.length/10;
+}
+function updateCarAction(){const btn=$('carAction');if(!moneyMode){btn.style.display='none';return}if(!playing||repairSession||$('shopOverlay').classList.contains('open')){btn.style.display='none';return}
+ if(drivingCar){btn.style.display='block';btn.textContent='🚶 AUSSTEIGEN (G)';return}
+ if(nearestCar()){btn.style.display='block';btn.textContent='🚗 EINSTEIGEN (G)'}else btn.style.display='none';
+}
+$('shopBtn').addEventListener('click',openCarShop);$('shopClose').addEventListener('click',closeCarShop);
+$('shopOverlay').addEventListener('click',e=>{if(e.target===$('shopOverlay'))closeCarShop()});
+$('carAction').addEventListener('click',toggleCar);
+updateMoney();
+
+const player={x:22.5,y:1,z:19.5,vx:0,vz:0,vy:0,face:0,grounded:true};const cam={yaw:3.14159,pitch:.25,eye:[0,0,0],target:[0,0,0],forward:[0,0,1],right:[1,0,0],up:[0,1,0]};let sprintHeld=false;let joy=[0,0],keys={},jumpHeld=false,jumpRequest=false,viewPointer=null,viewX=0,viewY=0,dragDist=0;
+function placeOrRemove(){return false;} // Exploration only; world cannot be changed by player
+
+function rayPick(px,py){const nx=(px/W*2-1),ny=(1-py/H*2),tan=Math.tan(Math.PI/6);const ray=norm(add(cam.forward,add(mul(cam.right,nx*tan*W/H),mul(cam.up,ny*tan))));const eye=cam.eye;let prev=null,lastKey='';for(let d=.12;d<32;d+=.075){const point=add(eye,mul(ray,d)),cell=point.map(Math.floor),id=key(...cell);if(id===lastKey)continue;lastKey=id;if(isSolid(...cell))return{cell,prev};prev=cell}return null}
+const HOUSE_AREAS=[{minX:14,maxX:21,minZ:7,maxZ:12},{minX:29,maxX:37,minZ:14,maxZ:22},{minX:42,maxX:50,minZ:29,maxZ:37},{minX:55,maxX:63,minZ:29,maxZ:37},{minX:70,maxX:78,minZ:48,maxZ:56},{minX:85,maxX:93,minZ:69,maxZ:77},{minX:110,maxX:118,minZ:56,maxZ:64},{minX:124,maxX:132,minZ:91,maxZ:99}];
+function insideWorkshop(){return HOUSE_AREAS.some(h=>player.x>h.minX&&player.x<h.maxX&&player.z>h.minZ&&player.z<h.maxZ)}
+// Hauseigene Schilder: über jeder Tür an der Fassade, mit richtiger Kamera-Projektion.
+const SIGN_DATA=[
+ {x:17.5,z:11.65,y:4.75,name:'Toni',device:'Spielzeugauto'},
+ {x:32.5,z:22.65,y:4.75,name:'Lina',device:'Saugroboter'},
+ {x:46.5,z:37.65,y:4.75,name:'Ben',device:'Drohne'},
+ {x:59.5,z:37.65,y:4.75,name:'Nele',device:'Radio'},
+ {x:74.5,z:56.65,y:4.75,name:'Alex',device:'Computer'},
+ {x:89.5,z:77.65,y:4.75,name:'Mia',device:'Fahrrad'},
+ {x:114.5,z:64.65,y:4.75,name:'Leo',device:'Lampe'},
+ {x:128.5,z:99.65,y:4.75,name:'Zoe',device:'Spielkonsole'}
+];
+const signNodes=SIGN_DATA.map(sign=>{
+ const el=document.createElement('div');el.className='houseSign';
+ const title=document.createElement('div');title.textContent='🏠 '+sign.name+'s Werkstatt';
+ const sub=document.createElement('small');sub.textContent='🔧 '+sign.device;
+ el.append(title,sub);$('workshopSigns').appendChild(el);return el;
+});
+function updateWorkshopSigns(){
+ const scale=H/(2*Math.tan(Math.PI/6));
+ for(let i=0;i<SIGN_DATA.length;i++){
+  const s=SIGN_DATA[i],el=signNodes[i];
+  const vx=s.x-cam.eye[0],vy=s.y-cam.eye[1],vz=s.z-cam.eye[2];
+  const dist=Math.hypot(vx,vy,vz);
+  const depth=vx*cam.forward[0]+vy*cam.forward[1]+vz*cam.forward[2];
+  // In Häusern verschwinden alle Außenschilder. Hinter der Kamera auch.
+  if(insideWorkshop()||depth<1||dist>64){el.style.display='none';continue}
+  const sx=W/2+(vx*cam.right[0]+vy*cam.right[1]+vz*cam.right[2])*scale/depth;
+  const sy=H/2-(vx*cam.up[0]+vy*cam.up[1]+vz*cam.up[2])*scale/depth;
+  if(sx< -130||sx>W+130||sy< -60||sy>H+60){el.style.display='none';continue}
+  el.style.display='block';
+  el.style.left=sx+'px';el.style.top=sy+'px';
+  const factor=Math.max(.65,Math.min(1.05,15/dist));
+  el.style.transform=`translate(-50%,-50%) scale(${factor})`;
+ }
+}
+
+function getCamera(dt){const forward=[Math.sin(cam.yaw),0,Math.cos(cam.yaw)],right=[Math.cos(cam.yaw),0,-Math.sin(cam.yaw)];const center=[player.x,player.y+1.6,player.z];const outsideView=drivingCar!==null||(third&&!insideWorkshop());const reach=drivingCar!==null?11:(outsideView?7.2:.11);const y=drivingCar!==null?4.8:(outsideView?3.15:.38);
+ const desired=add(center,add(mul(forward,-reach*Math.cos(cam.pitch)),[0,reach*Math.sin(cam.pitch)+y,0]));cam.eye=desired;cam.target=add(center,add(mul(forward,4),[0,-cam.pitch*3.0,0]));cam.forward=norm(sub(cam.target,cam.eye));cam.right=norm(cross(cam.forward,[0,1,0]));cam.up=norm(cross(cam.right,cam.forward));}
+// Consistent fixed HD rendering: no player-facing quality setting.
+// Keep a stable 1.6x pixel density, limited only to avoid overloading huge screens.
+function resize(){
+ W=innerWidth;H=innerHeight;
+ const FIXED_SCALE=1.6,MAX_PIXELS=3200000;
+ DPR=Math.min(FIXED_SCALE,Math.sqrt(MAX_PIXELS/Math.max(1,W*H)));
+ canvas.width=Math.max(1,Math.floor(W*DPR));
+ canvas.height=Math.max(1,Math.floor(H*DPR));
+ canvas.style.width=W+'px';canvas.style.height=H+'px';
+ gl.viewport(0,0,canvas.width,canvas.height);
+}
+addEventListener('resize',resize);resize();
+function grounded(){const x=Math.floor(player.x),z=Math.floor(player.z),yy=Math.floor(player.y-.06);return isSolid(x,yy,z)}
+function collideHorizontal(x,z){const r=.20;for(let ox of [-r,r])for(let oz of [-r,r]){const cx=Math.floor(x+ox),cz=Math.floor(z+oz);for(let y=Math.floor(player.y+.1);y<=Math.floor(player.y+1.4);y++)if(isSolid(cx,y,cz))return true}return false}
+function update(dt){barrierNoticeCooldown=Math.max(0,barrierNoticeCooldown-dt);elapsed+=dt; if(noticeT>0){noticeT-=dt;if(noticeT<=0)$('notice').style.opacity=0}if(!playing||repairSession||$('shopOverlay').classList.contains('open'))return;if(drivingCar){updateCars(dt);updateCarAction();return;}updateCarAction();const right=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy[0];
+const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy[1];
+let side=right,front=forward;
+const magnitude=Math.hypot(side,front);if(magnitude>1){side/=magnitude;front/=magnitude;}
+// Camera forward=(sin(yaw),cos(yaw)); the actual camera screen-right vector
+// is cross(forward, up)=(-cos(yaw), sin(yaw)) in the horizontal X/Z plane.
+// A -> left on screen; D -> right on screen.
+const sinYaw=Math.sin(cam.yaw),cosYaw=Math.cos(cam.yaw);
+const sprinting=!fly&&!inWater(player.x,player.z)&&(sprintHeld||keys.ShiftLeft||keys.ShiftRight);
+const speed=(fly?7.8:(sprinting?9.2:5.2))*(superSpeed?2.45:1);
+const tx=(front*sinYaw-side*cosYaw)*speed;
+const tz=(front*cosYaw+side*sinYaw)*speed;
+const alpha=Math.min(1,dt*13);
+player.vx+=(tx-player.vx)*alpha;player.vz+=(tz-player.vz)*alpha;
+const nextX=player.x+player.vx*dt,nextZ=player.z+player.vz*dt;
+// Invisible barrier independent of block collisions and admin ghost mode.
+if(!insidePlayArea(nextX,player.z)){
+ player.vx=0;
+ if(barrierNoticeCooldown<=0){notice('Du kannst die Welt hinter dieser Grenze nur ansehen.');barrierNoticeCooldown=3.5;}
+}
+if(!insidePlayArea(player.x,nextZ)){
+ player.vz=0;
+ if(barrierNoticeCooldown<=0){notice('Du kannst die Welt hinter dieser Grenze nur ansehen.');barrierNoticeCooldown=3.5;}
+}
+
+// Axis-by-axis sliding so one wall cannot freeze both movement directions.
+const trapped=collideHorizontal(player.x,player.z);
+if(insidePlayArea(nextX,player.z)&&(ghost||trapped||!collideHorizontal(nextX,player.z)))player.x=nextX;else player.vx=0;
+if(insidePlayArea(player.x,nextZ)&&(ghost||trapped||!collideHorizontal(player.x,nextZ)))player.z=nextZ;else player.vz=0;if(Math.hypot(player.vx,player.vz)>.18){
+  const targetFace=Math.atan2(player.vx,player.vz);
+  const difference=Math.atan2(Math.sin(targetFace-player.face),Math.cos(targetFace-player.face));
+  player.face+=difference*Math.min(1,dt*13);
+}
+const wasSwimming=swimming;swimming=inWater(player.x,player.z)&&!fly&&player.y<LAKE.waterY+1.1;
+if(swimming!==wasSwimming){updateHud();if(swimming){notice('🏊 Schwimmen! SPRUNG gedrückt halten = auftauchen');sound('splash');burst(player.x,LAKE.waterY,player.z,'water',18)}}
+if(swimming){
+ // Water buoyancy, drag, and manual ascent; feel like actually floating.
+ const desiredY=(keys.ShiftLeft||keys.ShiftRight||diveHeld)?-2.15:(jumpHeld?2.5:1.2);
+ player.vy+=(Math.max(-2.2,Math.min(3.2,(desiredY-player.y)*5))-player.vy)*Math.min(1,dt*3.2);
+ player.y+=player.vy*dt;
+ player.y=Math.max(-3.2,Math.min(2.6,player.y));
+ player.grounded=false;jumpRequest=false;
+ player.vx*=Math.max(.4,1-dt*1.2);player.vz*=Math.max(.4,1-dt*1.2);
+}else if(fly){player.vy+=( (jumpHeld?5.5:0)-(keys.ShiftLeft||keys.ShiftRight?5.5:0)-player.vy)*Math.min(1,dt*7);player.y+=player.vy*dt;player.y=Math.max(1,Math.min(25,player.y));}else{if(jumpRequest&&player.grounded){player.vy=superJump?16:8.5;player.grounded=false;sound('jump');burst(player.x,player.y+.1,player.z,'dust',6)}jumpRequest=false;const oldY=player.y;player.vy-=(lowGravity?7.2:22)*dt;player.y+=player.vy*dt;player.grounded=false;if(player.vy<=0){for(let y=Math.floor(oldY);y>=Math.floor(player.y)-1;y--){if(y<0)break;if(oldY>=y+1-.1&&player.y<=y+1&&isSolid(Math.floor(player.x),y,Math.floor(player.z))){player.y=y+1;player.vy=0;player.grounded=true;break}}}if(player.y<-.5){player.x=22.5;player.z=19.5;player.y=3;player.vy=0;notice('Zurück auf die Insel')}}if(saveT>0){saveT-=dt;if(saveT<=0)saveWorld(false)}
+ const walkSpeed=Math.hypot(player.vx,player.vz);
+ checkScrewPickup();checkSparePickup();
+ if(player.grounded&&!swimming&&!fly&&walkSpeed>.9){footTimer-=dt;if(footTimer<=0){footTimer=.34/Math.min(2.4,walkSpeed/4);sound('step');burst(player.x,player.y+.07,player.z,'dust',3)}}else if(swimming&&walkSpeed>.7){footTimer-=dt;if(footTimer<=0){footTimer=.58;sound('swim');burst(player.x,LAKE.waterY,player.z,'water',5)}}else footTimer=.06;
+ if(player.grounded&&!previousGrounded&&!swimming&&!fly){sound('land');burst(player.x,player.y+.05,player.z,'dust',12)}previousGrounded=player.grounded;
+ ambienceTimer-=dt;if(ambienceTimer<=0){ambienceTimer=9+Math.random()*7;if(!swimming)sound('ambient')}
+ updateFX(dt);
+}
+function render(){clampToPlayArea();getCamera();updateWorkshopSigns();updateGround();refreshTrees();if(dirty)rebuild();gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(program);gl.uniformMatrix4fv(loc.proj,false,perspective(Math.PI/3,W/H,.07,230));gl.uniformMatrix4fv(loc.view,false,lookAt(cam.eye,cam.target));gl.uniform1f(loc.time,elapsed);bind(groundBuffer);gl.drawArrays(gl.TRIANGLES,0,groundCount);bind(shoreBuffer);gl.drawArrays(gl.TRIANGLES,0,shoreCount);bind(treeBuffer);gl.drawArrays(gl.TRIANGLES,0,treeCount);bind(worldBuffer);gl.drawArrays(gl.TRIANGLES,0,worldCount);rebuildNPCs();bind(npcBuffer);gl.drawArrays(gl.TRIANGLES,0,npcCount);rebuildWorkshopProps();bind(workshopBuffer);gl.drawArrays(gl.TRIANGLES,0,workshopCount);drawScrews();bind(screwBuffer);gl.drawArrays(gl.TRIANGLES,0,screwVertices);drawSpareParts();bind(spareBuffer);gl.drawArrays(gl.TRIANGLES,0,spareVertices);drawCars();if(carVertices){bind(carBuffer);gl.drawArrays(gl.TRIANGLES,0,carVertices)}drawRainbowTrail();if(rainbowVertices){bind(rainbowBuffer);gl.drawArrays(gl.TRIANGLES,0,rainbowVertices)}if(!drivingCar&&third&&!insideWorkshop()){makeChar();bind(characterBuffer);gl.drawArrays(gl.TRIANGLES,0,charCount)}gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);bind(lakeBuffer);gl.drawArrays(gl.TRIANGLES,0,lakeCount);gl.depthMask(true);gl.disable(gl.BLEND);renderFX()}
+function frame(t){let dt=Math.min(.04,(t-last)/1000||.016);last=t;update(dt);updateNPCs(dt);if(playing&&!repairSession)updateAdventure(dt);render();requestAnimationFrame(frame)}
+function pickSlot(i){selected=i;document.querySelectorAll('.slot').forEach((n,j)=>n.classList.toggle('active',i===j));notice(materials[i].name+' ausgewählt')}
+const bar=$('bar');for(let i=0;i<0;i++){const m=materials[i],b=document.createElement('button');b.className='slot'+(i===0?' active':'');b.innerHTML=`<div class="swatch" style="background:${m.color}">${m.emoji}</div><span>${m.name}</span><span class="number">${i+1}</span>`;b.addEventListener('click',()=>pickSlot(i));bar.appendChild(b)}
+function setMode(mode){buildMode=mode;updateHud()};$('removeBtn').addEventListener('click',()=>{setMode('remove');notice('⛏ Abbau: einen Block antippen')});$('placeBtn').addEventListener('click',()=>{setMode('place');notice('＋ Bauen: einen Block antippen')});
+function changeCamera(){third=!third;updateHud();notice(third?'Außenansicht':'Ich-Perspektive')};$('cameraBtn').addEventListener('click',changeCamera);$('mobileCameraBtn').addEventListener('click',changeCamera);function changeFly(){if(!adminUnlocked){fly=false;updateHud();notice('🔒 Flugmodus gesperrt');return;}fly=!fly;player.vy=0;if(fly)sound('fly');updateHud();notice(fly?'🚀 Flugmodus aktiv':'Wieder laufen')};$('flyBtn').addEventListener('click',changeFly);
+// Secret local unlock for fun-only admin effects. No online account required.
+const adminButtons=['adminSpeed','adminJump','adminGiant','adminDisco'];
+function refreshAdmin(){for(const [id,on] of [['adminSpeed',superSpeed],['adminJump',superJump],['adminGiant',giant],['adminDisco',disco],['adminLowGravity',lowGravity],['adminGhost',ghost],['adminSky',night]])$(id).classList.toggle('active',on);}
+function adminOpen(){if(adminUnlocked||$('adminCode').value.trim().toLowerCase()==='kolping'){adminUnlocked=true;$('adminCode').value='';$('adminPanel').classList.add('visible');notice('👑 Admin-Modus aktiviert!');}else notice('🔒 Falscher Code');}
+$('adminOpen').addEventListener('click',adminOpen);
+$('adminCode').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();adminOpen()}});
+$('adminCode').addEventListener('keyup',e=>e.stopPropagation());
+$('adminClose').addEventListener('click',()=>$('adminPanel').classList.remove('visible'));
+function adminChange(){return;} // world editing unavailable even as admin
+$('adminSpeed').addEventListener('click',()=>{superSpeed=!superSpeed;refreshAdmin();notice(superSpeed?'⚡ Turbo AN':'Turbo AUS')});
+$('adminJump').addEventListener('click',()=>{superJump=!superJump;refreshAdmin();notice(superJump?'🦘 Mega-Sprung AN':'Mega-Sprung AUS')});
+$('adminGiant').addEventListener('click',()=>{giant=!giant;refreshAdmin();notice(giant?'🤖 Riesen-Figur AN':'Riesen-Figur AUS')});
+$('adminDisco').addEventListener('click',()=>{disco=!disco;document.body.classList.toggle('disco',disco);refreshAdmin();notice(disco?'🌈 DISCO!':'Disco AUS')});
+$('adminRain').addEventListener('click',()=>{let n=0;for(let i=0;i<42;i++){const x=Math.floor(player.x+(random(i*37+elapsed*2)-.5)*15),z=Math.floor(player.z+(random(i*61+elapsed*3)-.5)*15),y=2+Math.floor(random(i*19+elapsed)*9);if(!isSolid(x,y,z)){adminChange(x,y,z,1+i%7);n++}}notice('🧱 Block-Regen: '+n+' Blöcke!');saveT=1.5});
+$('adminFly').addEventListener('click',()=>changeFly());
+$('adminTower').addEventListener('click',()=>{const x=Math.floor(player.x)+4,z=Math.floor(player.z)+3;for(let y=1;y<=13;y++)for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)if(y===13||Math.abs(dx)===1||Math.abs(dz)===1)adminChange(x+dx,y,z+dz,y%3===0?4:1);notice('🏰 Admin-Turm gebaut!');saveT=1.5});
+$('adminClear').addEventListener('click',()=>{for(const [k,old] of adminChanges){const [x,y,z]=k.split(',').map(Number);if(old===undefined)del(x,y,z);else put(x,y,z,old)}adminChanges.clear();notice('🧹 Admin-Chaos entfernt');saveT=1.5});
+
+// Admin Plus: all extra powers and building tools work only after the local admin unlock.
+function adminOnly(action){return function(){if(!adminUnlocked){notice('🔒 Admin-Menü gesperrt');return;}action()}}
+function adminPosition(distance=6){
+  // In front of the current view, on the ground plane.
+  return [Math.floor(player.x+Math.sin(cam.yaw)*distance),Math.floor(player.z+Math.cos(cam.yaw)*distance)];
+}
+function adminSet(x,y,z,id){
+  return; // building disabled for every player
+  // Avoid overwriting existing player-built structures and the avatar's position.
+  if(y<1||y>18||Math.abs(x)>100000||Math.abs(z)>100000)return;
+  if(Math.abs(x-player.x)<1.1&&Math.abs(z-player.z)<1.1&&y<4)return;
+  if(!get(x,y,z))adminChange(x,y,z,id);
+}
+function adminSaved(message){saveT=1.5;notice(message)}
+$('adminHome').addEventListener('click',adminOnly(()=>{
+  fly=false;player.vx=player.vy=player.vz=0;
+  player.x=22.5;player.z=19.5;player.y=3;updateHud();notice('🏠 Zurück zum Start!');
+}));
+$('adminExplore').addEventListener('click',adminOnly(()=>{
+  const distance=130;
+  player.x+=Math.sin(cam.yaw)*distance;player.z+=Math.cos(cam.yaw)*distance;
+  player.y=3;player.vx=player.vy=player.vz=0;updateHud();notice('🧭 Neue Gegend entdeckt!');
+}));
+$('adminBridge').addEventListener('click',adminOnly(()=>{
+  const [x,z]=adminPosition(6);
+  const alongX=Math.abs(Math.sin(cam.yaw))>Math.abs(Math.cos(cam.yaw));
+  for(let i=0;i<16;i++)for(let j=-1;j<=1;j++){
+    const bx=alongX?x+i*(Math.sin(cam.yaw)>0?1:-1):x+j;
+    const bz=alongX?z+j:z+i*(Math.cos(cam.yaw)>0?1:-1);
+    adminSet(bx,2,bz,3);
+    if(j===-1||j===1)adminSet(bx,3,bz,1);
+  }
+  adminSaved('🌉 16 Blöcke lange Brücke!');
+}));
+$('adminHouse').addEventListener('click',adminOnly(()=>{
+  const [x,z]=adminPosition(9);
+  for(let dx=-3;dx<=3;dx++)for(let dz=-3;dz<=3;dz++){
+    adminSet(x+dx,1,z+dz,3);
+    for(let y=2;y<=5;y++){
+      if(Math.abs(dx)===3||Math.abs(dz)===3){
+        if(dz===-3&&dx===0&&y<=3)continue;
+        let id=(y===3&&((Math.abs(dx)===3&&dz===0)||(Math.abs(dz)===3&&Math.abs(dx)===2)))?4:5;
+        adminSet(x+dx,y,z+dz,id);
+      }
+    }
+    adminSet(x+dx,6,z+dz,1);
+  }
+  adminSaved('🏡 Haus gebaut!');
+}));
+$('adminBeacon').addEventListener('click',adminOnly(()=>{
+  const [x,z]=adminPosition(8);
+  for(const [dx,dz] of [[-5,-5],[-5,5],[5,-5],[5,5]]){
+    for(let y=1;y<=7;y++)adminSet(x+dx,y,z+dz,2);
+    adminSet(x+dx,8,z+dz,7);
+  }
+  adminSaved('💡 Vier Lichttürme gebaut!');
+}));
+$('adminGarden').addEventListener('click',adminOnly(()=>{
+  const [x,z]=adminPosition(11);
+  for(let i=0;i<5;i++){
+    const xx=x+(i%3)*5-5,zz=z+Math.floor(i/3)*6-3;
+    for(let y=1;y<=4;y++)adminSet(xx,y,zz,3);
+    for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(let dy=4;dy<=6;dy++){
+      if(Math.abs(dx)+Math.abs(dz)+Math.abs(dy-5)<5)adminSet(xx+dx,dy,zz+dz,6);
+    }
+  }
+  adminSaved('🌳 Fünf neue Bäume!');
+}));
+$('adminStairs').addEventListener('click',adminOnly(()=>{
+  const [x,z]=adminPosition(6);
+  for(let i=0;i<12;i++){
+    const bx=x+Math.round(Math.sin(cam.yaw)*i);
+    const bz=z+Math.round(Math.cos(cam.yaw)*i);
+    for(let y=1;y<=i+1;y++)adminSet(bx,y,bz,i%3===0?2:1);
+  }
+  adminSaved('🪜 Himmels-Treppe erschaffen!');
+}));
+$('adminLowGravity').addEventListener('click',adminOnly(()=>{
+  lowGravity=!lowGravity;refreshAdmin();notice(lowGravity?'🌙 Mond-Schwerkraft AN':'Schwerkraft normal');
+}));
+$('adminGhost').addEventListener('click',adminOnly(()=>{
+  ghost=!ghost;refreshAdmin();notice(ghost?'👻 Durch Wände AN':'Wände wieder fest');
+}));
+$('adminMaxMoney').addEventListener('click',adminOnly(()=>{
+  if(!moneyMode)return;
+  money=999999999;
+  updateMoney();
+  saveGarage();
+  if($('shopOverlay').classList.contains('open'))renderShop();
+  sound('build');
+  notice('👑 999.999.999 Münzen erhalten!');
+}));
+$('adminAllScrews').addEventListener('click',adminOnly(()=>{
+ for(const item of screwItems)item.collected=true;
+ screwsFound=screwItems.length;
+ const granted=Math.max(0,SCREW_TOTAL-screwCount);
+ screwCount=Math.max(screwCount,SCREW_TOTAL);
+ updateScrewInventory();questProgress();sound('build');
+ notice(granted?'👑 Inventar auf 36 Schrauben aufgefüllt!':'🔩 Du hast schon mindestens 36 Schrauben!');
+}));
+$('adminSky').addEventListener('click',adminOnly(()=>{
+  night=!night;document.body.classList.toggle('night',night);refreshAdmin();notice(night?'🌌 Nachtmodus AN':'☀️ Tagmodus');
+}));
+$('outfitBtn').addEventListener('click',()=>{dress=!dress;$('outfitBtn').textContent=dress?'👖 Orange Hose':'👕 Neues Outfit';notice(dress?'👕 Neues Outfit angezogen':'👖 Orange Hose angezogen')});$('saveBtn').addEventListener('click',()=>{saveWorld();saveGarage()});$('resetBtn').addEventListener('click',()=>{if(confirm('Deine Bauwelt zurücksetzen? Die gespeicherten Änderungen gehen verloren.')){makeWorld();prepareWorkshops();saveWorld(false);makeScrewItems();makeSpareParts();acceptedRepairQuests.clear();stopManualRepair();for(const role of Object.keys(repairDone))repairDone[role]=false;questStage=0;xp=0;questLake=false;questUi();blocksPlaced=0;updateHud();notice('Neue Welt erstellt')}});
+$('start').addEventListener('click',()=>{setMoneyMode(moneyMode);initAudio();playing=true;$('intro').classList.add('hide');keys={};canvas.focus({preventScroll:true});notice('🎮 W vorwärts · A links · S zurück · D rechts')});
+$('sprintBtn').addEventListener('pointerdown',e=>{e.preventDefault();sprintHeld=true;$('sprintBtn').classList.add('sprinting');$('sprintBtn').setPointerCapture(e.pointerId)});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])$('sprintBtn').addEventListener(type,()=>{sprintHeld=false;$('sprintBtn').classList.remove('sprinting')});
+$('jumpBtn').addEventListener('pointerdown',e=>{initAudio();e.preventDefault();jumpHeld=true;jumpRequest=true;$('jumpBtn').setPointerCapture(e.pointerId)});for(const n of ['pointerup','pointercancel','lostpointercapture'])$('jumpBtn').addEventListener(n,()=>jumpHeld=false);
+const stick=$('stick'),knob=$('knob');let stickPointer=null;function moveStick(e){const r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,dist=Math.hypot(dx,dy),max=r.width*.31,f=dist>max?max/dist:1;joy=[dx*f/max,dy*f/max];knob.style.left=`calc(50% + ${joy[0]*r.width*.27}px)`;knob.style.top=`calc(50% + ${joy[1]*r.width*.27}px)`}stick.addEventListener('pointerdown',e=>{initAudio();e.preventDefault();stickPointer=e.pointerId;stick.setPointerCapture(e.pointerId);moveStick(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer)moveStick(e)});for(const n of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(n,e=>{if(e.pointerId!==stickPointer)return;stickPointer=null;joy=[0,0];knob.style.left='50%';knob.style.top='50%'});
+canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventListener('pointerdown',e=>{if(!playing||repairSession||viewPointer!==null)return;canvas.focus({preventScroll:true});viewPointer=e.pointerId;viewX=e.clientX;viewY=e.clientY;dragDist=0;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(e.pointerId!==viewPointer)return;const dx=e.clientX-viewX,dy=e.clientY-viewY;viewX=e.clientX;viewY=e.clientY;dragDist+=Math.hypot(dx,dy);if(dragDist>5){cam.yaw-=dx*.006;cam.pitch=Math.max(-.25,Math.min(.83,cam.pitch+dy*.004))}});canvas.addEventListener('pointerup',e=>{if(e.pointerId!==viewPointer)return;viewPointer=null;/* tap only controls view, never places or removes blocks */});canvas.addEventListener('pointercancel',()=>viewPointer=null);
+// Stable movement keys: track physical positions (event.code), with event.key fallback.
+// A is screen-left relative to camera, D is screen-right relative to camera.
+const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowLeft','ArrowDown','ArrowRight']);
+const gameKeys=new Set([...movementCodes,'Space','KeyE','KeyV','ShiftLeft','ShiftRight','KeyF','KeyG']);
+function normalizedCode(e){
+  const k=String(e.key||'').toLowerCase();
+  const fallback={w:'KeyW',a:'KeyA',s:'KeyS',d:'KeyD','arrowup':'ArrowUp','arrowdown':'ArrowDown',
+    'arrowleft':'ArrowLeft','arrowright':'ArrowRight',' ':'Space',e:'KeyE',v:'KeyV',x:'KeyX',f:'KeyF',g:'KeyG',k:'KeyK'};
+  if(k in fallback)return fallback[k];
+  return (e.code&&e.code!=='Unidentified'?e.code:e.key);
+}
+function isTyping(e){return e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement||e.target?.isContentEditable}
+addEventListener('keydown',e=>{
+  if(isTyping(e))return;
+  if(repairSession){if(e.key==='Escape'){e.preventDefault();stopManualRepair()}return}if($('shopOverlay').classList.contains('open')){if(e.key==='Escape'){e.preventDefault();closeCarShop()}return}
+  const code=normalizedCode(e);
+  if(gameKeys.has(code))e.preventDefault();
+  if(!playing){return} // Zuerst Startbildschirm und Spielmodus auswählen
+  if(code==='Space'&&!keys[code]){jumpRequest=true;jumpHeld=true;}
+  if(code==='KeyE'&&!keys[code]&&!drivingCar)changeFly();if(code==='KeyG'&&!keys[code])toggleCar();
+  if(code==='KeyV'&&!keys[code]&&!drivingCar)changeCamera();
+  
+  if(code==='KeyF'&&!keys[code]&&!drivingCar)talk();
+  
+  
+  keys[code]=true;
+  if(movementCodes.has(code)) $('controlStatus').textContent='🎮 '+({KeyW:'W ↑ vorwärts',KeyA:'A ← links',KeyS:'S ↓ rückwärts',KeyD:'D → rechts',ArrowUp:'↑ vorwärts',ArrowLeft:'← links',ArrowDown:'↓ rückwärts',ArrowRight:'→ rechts'}[code]||code);
+},{capture:true});
+addEventListener('keyup',e=>{
+  const code=normalizedCode(e);
+  keys[code]=false;
+  if(movementCodes.has(code)) $('controlStatus').textContent='🎮 WASD bereit';
+  if(code==='Space')jumpHeld=false;
+},{capture:true});
+addEventListener('blur',()=>{keys={};joy=[0,0];jumpHeld=false;sprintHeld=false;$('sprintBtn').classList.remove('sprinting')});
+// Ensure the secret-code input never keeps keyboard focus after starting the game.
+$('start').addEventListener('click',()=>{canvas.focus({preventScroll:true})});
+canvas.tabIndex=0;
+
+// Switch controls without restarting or reloading; remember selection on this browser.
+const schemeBtn=document.getElementById('controlSchemeBtn');
+const schemeKey='kolpcraft-control-scheme';
+let controlScheme;
+try{controlScheme=localStorage.getItem(schemeKey)}catch{}
+if(controlScheme!=='mobile'&&controlScheme!=='pc')controlScheme=matchMedia('(pointer:coarse), (max-width:800px)').matches?'mobile':'pc';
+function setControlScheme(scheme){
+ controlScheme=scheme;
+ document.body.classList.toggle('control-mobile',scheme==='mobile');
+ document.body.classList.toggle('control-pc',scheme==='pc');
+ schemeBtn.textContent=scheme==='mobile'?'⌨️ PC-Steuerung':'📱 Handy-Steuerung';
+ schemeBtn.setAttribute('aria-label',scheme==='mobile'?'Zur PC-Steuerung wechseln':'Zur Handy-Steuerung wechseln');
+ joy=[0,0];sprintHeld=false;jumpHeld=false;
+ const stickKnob=document.getElementById('knob');if(stickKnob){stickKnob.style.left='50%';stickKnob.style.top='50%'}
+ try{localStorage.setItem(schemeKey,scheme)}catch{}
+}
+schemeBtn.addEventListener('click',()=>setControlScheme(controlScheme==='mobile'?'pc':'mobile'));
+setControlScheme(controlScheme);
+
+makeWorld();if(loadWorld())notice('Gespeicherte Bauwelt geladen');prepareWorkshops();makeScrewItems();makeSpareParts();getCamera();updateHud();requestAnimationFrame(frame);
+})();
+</script></body></html>
