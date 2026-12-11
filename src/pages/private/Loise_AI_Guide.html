@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#174c45">
+<title>Loise · Everyday AI, hands free · :Doppelpunked</title>
+<style>
+:root{color-scheme:light;--ink:#1c302c;--muted:#52665e;--accent:#176457;--dark:#174c45;--line:#dce4dc;--soft:#eaf1e9;--bg:#f4f6f0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.58 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:860px;margin:auto;padding:24px 20px 46px}header{background:var(--dark);color:white;padding:25px 28px;border-radius:16px}.brand{color:#fff;font-size:22px;font-weight:850;letter-spacing:-.05em;text-decoration:none}.eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:15px 0 6px;color:#d9e8dc}h1{font-size:clamp(28px,5vw,41px);line-height:1.15;letter-spacing:-.035em;margin:0 0 12px}.lead{margin:0;color:#e5eee6;max-width:650px}.start{background:#fffaf0;border:1px solid #e8dcbd;padding:12px 16px;border-radius:10px;margin:15px 0;font-size:15px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}button,.tool-link{font:inherit;font-size:14px;font-weight:650;border:1px solid var(--line);border-radius:8px;padding:8px 13px;background:#fff;color:var(--accent);cursor:pointer}button:hover,.tool-link:hover{background:var(--soft)}a{color:var(--accent);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ba852a;outline-offset:3px}.tool-link{text-decoration:none;display:inline-block}details{border:1px solid var(--line);border-radius:12px;background:white;margin:11px 0;overflow:hidden}summary{display:flex;align-items:center;gap:12px;list-style:none;padding:16px 18px;font-size:18px;font-weight:750;cursor:pointer}summary::-webkit-details-marker{display:none}summary::after{content:'+';margin-left:auto;color:var(--accent);font-size:22px;font-weight:400}details[open] summary::after{content:'−'}details[open] summary{border-bottom:1px solid var(--line)}.number{font-size:12px;color:var(--accent);letter-spacing:.06em}.content{padding:6px 20px 19px}.content>:last-child{margin-bottom:0}p{margin:11px 0}ol,ul{padding-left:22px;margin:9px 0}li{margin:7px 0}.prompt{background:#f1f5ee;border-left:3px solid var(--accent);padding:12px 14px;margin:12px 0 8px;white-space:pre-wrap;font-size:15px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.small,.source{font-size:13px;color:var(--muted)}.source a{color:var(--muted)}.source{margin:9px 0 0}.tip{background:var(--soft);border-radius:8px;padding:10px 13px}.habit{padding:13px 17px;border-radius:10px;background:var(--soft);margin:16px 0}.habit p{margin:4px 0}h3{font-size:16px;margin:17px 0 6px}footer{margin-top:22px;padding-top:13px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}strong{font-weight:750}@media(max-width:600px){main{padding:12px 12px 30px}header{padding:21px}body{font-size:16px}summary{padding:14px;font-size:16px}.content{padding:5px 15px 17px}.prompt{font-size:14px}.actions button,.actions a{min-height:42px}.start{font-size:14px}.lead{font-size:16px}}@media print{body{background:#fff;font-size:10pt}main{max-width:none;padding:0}header{background:white;color:var(--ink);padding:15px;border:1px solid var(--line)}header .brand,header .eyebrow,header .lead{color:var(--ink)}h1{font-size:25pt}.toolbar,.actions{display:none}.content{font-size:10pt}summary{font-size:13pt}summary::after{display:none}.prompt{font-size:10pt}details{break-inside:avoid}.small,.source,footer{font-size:8pt}a{color:inherit}}
+</style>
+</head>
+<body><main>
+<header><a class="brand" href="https://www.doppelpunked.com/" target="_blank" rel="noopener">:Doppelpunked</a><p class="eyebrow">Loise · Everyday AI</p><h1>Speak a little. Get something done.</h1><p class="lead">Dictate a message, talk through an idea, or listen to your own learning podcast while your hands are busy.</p></header>
+<p class="start"><strong>Start with Gemini, which you already know.</strong> Free Gemini and ChatGPT both offer spoken input and voice conversations. Usage limits and availability can vary.</p>
+<div class="toolbar"><button type="button" id="expand">Expand all</button><button type="button" id="collapse">Collapse all</button><button type="button" id="print">Print / save PDF</button></div>
+
+<details open id="dictate" class="section"><summary><span class="number">01</span> Dictate a useful message</summary><div class="content">
+<p><strong>Dictation turns speech into text.</strong> Tap the microphone in Gemini or <strong>Dictate</strong> in ChatGPT, speak your notes, then review and submit the text. When the draft is ready, check and send it in your messaging app.</p>
+<div class="prompt" id="p-message">Turn my thoughts into a friendly German message under 70 words. Keep my meaning and do not add facts. Give me the finished message only. Here is what I want to say: [speak your notes].</div>
+<div class="actions"><button type="button" data-copy="p-message">Copy prompt</button><a class="tool-link" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini</a></div>
+<p class="small">Use the same idea for a customer reply or business post. Dictation saves typing; stopping, reviewing and sending still need a few taps.</p>
+<p class="source">Official guidance: <a href="https://support.google.com/gemini/answer/14554984?hl=en" target="_blank" rel="noopener">Gemini microphone</a> · <a href="https://help.openai.com/en/articles/12168547-voice-dictation-faq" target="_blank" rel="noopener">ChatGPT dictation</a></p>
+</div></details>
+
+<details open id="talk" class="section"><summary><span class="number">02</span> Talk while your hands are busy</summary><div class="content">
+<p><strong>Gemini Live and ChatGPT Voice answer aloud.</strong> Both have free access. Tap <strong>Live</strong> in Gemini or <strong>Voice</strong> in ChatGPT while you have a hand free, then talk while carrying the baby. Use the speaker or a compatible headset.</p>
+<div class="prompt" id="p-live">I have a few minutes. Help me with [today’s tasks / a customer reply / one business idea]. Keep replies short, ask one question at a time, and finish with one useful next step.</div>
+<div class="actions"><button type="button" data-copy="p-live">Copy spoken prompt</button></div>
+<p><strong>Set up once:</strong> allow microphone access and test with the screen locked. In ChatGPT, check <strong>Settings → Voice → Background conversations</strong>. In Gemini, enable Live notifications; on Android, also enable Gemini on the lock screen.</p>
+<p class="small">Say “Shorter, please” if the answer is too long. Review important names, numbers and promises before using a draft.</p>
+<p class="source">Setup: <a href="https://support.google.com/gemini/answer/15274899?co=GENIE.Platform%3DAndroid&amp;hl=en" target="_blank" rel="noopener">Gemini Android</a> · <a href="https://support.google.com/gemini/answer/15274899?co=GENIE.Platform%3DiOS&amp;hl=en" target="_blank" rel="noopener">Gemini iPhone</a> · <a href="https://help.openai.com/en/articles/20001274-chatgpt-voice" target="_blank" rel="noopener">ChatGPT Voice</a></p>
+</div></details>
+
+<details open id="listen" class="section"><summary><span class="number">03</span> Make a podcast you actually need</summary><div class="content">
+<p><strong>Gemini Notebook / NotebookLM</strong> can turn chosen sources into a podcast-style <strong>Audio Overview</strong>. Start with one topic: business marketing, a finance refresher or German for work. Free access includes usage limits.</p>
+<ol>
+<li><strong>Add material:</strong> create a notebook and upload a PDF, paste a webpage link, or <strong>search for sources</strong> inside Notebook. Review the results and import the useful ones.</li>
+<li><strong>Create the audio:</strong> open <strong>Studio → Audio Overview</strong>. Use the customise/pencil option for language and focus, then generate.</li>
+<li><strong>Listen later:</strong> in the mobile app, download it for offline listening. It can play in the background with the screen off. Prepare it while you have a few minutes, then listen throughout the day.</li>
+</ol>
+<div class="prompt" id="p-podcast">Explain these sources in plain English, with examples relevant to my small business in Kenya. Focus on three practical things I can use this week.</div>
+<div class="actions"><button type="button" data-copy="p-podcast">Copy podcast focus</button><a class="tool-link" href="https://notebook.google.com/" target="_blank" rel="noopener">Open Notebook</a></div>
+<p class="small">Generation needs internet and can take a few minutes. Mobile downloads play offline inside the app. Choose reliable sources and check important claims; the audio can contain mistakes.</p>
+<p class="source">Official guidance: <a href="https://support.google.com/gemininotebook/answer/16215270?hl=en" target="_blank" rel="noopener">Upload / find sources</a> · <a href="https://support.google.com/gemininotebook/answer/16296687?hl=en" target="_blank" rel="noopener">Audio and offline playback</a> · <a href="https://support.google.com/gemininotebook/answer/16213268?hl=en" target="_blank" rel="noopener">Free plan</a></p>
+</div></details>
+
+<section class="habit" id="habit"><p><strong>A small habit that fits your day</strong></p><p>Need to write? Dictate. Want to think something through? Start Live. Only have space to listen? Press play. Keep one useful draft, idea or next step.</p></section>
+
+<details id="optional" class="section"><summary>Optional · Limits, later goals and help</summary><div class="content">
+<ul>
+<li><strong>No subscription needed to start.</strong> ChatGPT dictation is offered across plans; its documentation does not state a one-transcription-message allowance. Free Voice has usage limits. Upgrade only if a limit repeatedly interrupts something useful.</li>
+<li><strong>When you have more time:</strong> use these same workflows for marketing, finance learning or spoken job-interview practice.</li>
+<li><strong>For our next session:</strong> bring one task or source. We can set up the workflow together on your phone.</li>
+</ul>
+<p class="source">Availability: <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">ChatGPT dictation across plans</a> · <a href="https://blog.google/products-and-platforms/products/gemini/gemini-app-updates-io-2025/" target="_blank" rel="noopener">Gemini Live free access</a></p>
+</div></details>
+<footer>David · :Doppelpunked · 11 December 2026. Features checked against the official sources linked above; account limits and availability can change.</footer>
+<p class="sr-only" id="status" role="status" aria-live="polite"></p>
+</main>
+<script>
+const sections=Array.from(document.querySelectorAll('details'));
+document.getElementById('expand').addEventListener('click',()=>sections.forEach(s=>s.open=true));
+document.getElementById('collapse').addEventListener('click',()=>sections.forEach(s=>s.open=false));
+document.getElementById('print').addEventListener('click',()=>window.print());
+let printState=null;
+window.addEventListener('beforeprint',()=>{if(!printState)printState=sections.map(s=>s.open);sections.forEach(s=>s.open=true);});
+window.addEventListener('afterprint',()=>{if(printState){sections.forEach((s,i)=>s.open=printState[i]);printState=null;}});
+document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+const target=document.getElementById(button.dataset.copy);const label=button.textContent;let ok=false;
+try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(target.textContent);ok=true;}}catch(e){}
+if(!ok){const box=document.createElement('textarea');box.value=target.textContent;box.style.position='fixed';box.style.opacity='0';document.body.appendChild(box);box.select();try{ok=document.execCommand('copy');}catch(e){}box.remove();}
+if(ok){button.textContent='Copied';document.getElementById('status').textContent='Prompt copied.';setTimeout(()=>button.textContent=label,1600);}
+else{const range=document.createRange();range.selectNodeContents(target);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent='Select and copy manually';}
+}));
+</script></body></html>
